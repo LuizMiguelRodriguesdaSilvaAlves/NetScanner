@@ -300,7 +300,7 @@ public final class ScanProfilesView extends javafx.scene.layout.BorderPane {
         }
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
         confirmation.setTitle("Delete scan profile");
-        confirmation.setHeaderText("Delete \\"" + selected.name() + "\\"?");
+        confirmation.setHeaderText("Delete \"" + selected.name() + "\"?");
         confirmation.setContentText("This removes the saved profile. Existing scan history is not affected.");
         Optional<ButtonType> answer = confirmation.showAndWait();
         if (answer.isEmpty() || answer.get() != ButtonType.OK) {

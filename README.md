@@ -185,7 +185,6 @@ Consulte `docs/PROTOCOL.md` para o contrato de comunicação.
 - [x] Histórico local de varreduras em SQLite.
 - [x] Scan Profiles para Host Discovery e TCP Port Scan, com persistência local e operações CRUD.
 - [ ] Reports (W.I.P.).
-- [ ] Reports (W.I.P.).
 - [ ] Compare Scans (W.I.P.).
 
 ## Licença

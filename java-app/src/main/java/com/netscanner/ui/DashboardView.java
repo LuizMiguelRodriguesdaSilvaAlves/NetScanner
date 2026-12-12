@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 
-/** Single-page dashboard for the currently implemented NetScanner operations. */
+/** Dashboard and navigation for the currently implemented NetScanner operations. */
 public final class DashboardView extends BorderPane {
     private final PythonEngineClient engineClient;
     private final ScanHistoryRepository historyRepository;
