@@ -149,7 +149,6 @@ public final class ScanProfilesView extends javafx.scene.layout.BorderPane {
     private void refreshProfiles() {
         try {
             profilesTable.setItems(FXCollections.observableArrayList(repository.findAll()));
-            showStatus("", true);
         } catch (SQLException exception) {
             showStatus("Could not load scan profiles: " + exception.getMessage(), false);
         }
@@ -201,6 +200,12 @@ public final class ScanProfilesView extends javafx.scene.layout.BorderPane {
 
         Runnable updateOperationFields = () -> {
             boolean tcpScan = "TCP Port Scan".equals(operationField.getValue());
+            String currentTarget = targetField.getText() == null ? "" : targetField.getText().trim();
+            if (tcpScan && "127.0.0.1/32".equals(currentTarget)) {
+                targetField.setText("127.0.0.1");
+            } else if (!tcpScan && "127.0.0.1".equals(currentTarget)) {
+                targetField.setText("127.0.0.1/32");
+            }
             portsControl.setVisible(tcpScan);
             portsControl.setManaged(tcpScan);
             ((Label) targetControl.getChildren().get(0)).setText(tcpScan ? "TARGET IPV4" : "IPV4 CIDR");
@@ -268,15 +273,14 @@ public final class ScanProfilesView extends javafx.scene.layout.BorderPane {
                         draft.name(), draft.scanType(), draft.target(), draft.ports(),
                         draft.timeoutMs(), draft.maxWorkers()
                 );
-                showStatus("Profile created successfully.", true);
             } else {
                 repository.updateProfile(
                         existing.id(), draft.name(), draft.scanType(), draft.target(), draft.ports(),
                         draft.timeoutMs(), draft.maxWorkers()
                 );
-                showStatus("Profile updated successfully.", true);
             }
             refreshProfiles();
+            showStatus(existing == null ? "Profile created successfully." : "Profile updated successfully.", true);
         } catch (SQLException | IllegalArgumentException exception) {
             showStatus("Could not save profile: " + exception.getMessage(), false);
         }

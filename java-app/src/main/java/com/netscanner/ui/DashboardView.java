@@ -174,12 +174,14 @@ public final class DashboardView extends BorderPane {
     }
 
     private void showDashboard() {
+        dashboardNavigation.getStyleClass().remove("nav-item-active");
         dashboardNavigation.getStyleClass().add("nav-item-active");
         profilesNavigation.getStyleClass().remove("nav-item-active");
         setCenter(dashboardPage);
     }
 
     private void showProfiles() {
+        profilesNavigation.getStyleClass().remove("nav-item-active");
         profilesNavigation.getStyleClass().add("nav-item-active");
         dashboardNavigation.getStyleClass().remove("nav-item-active");
         setCenter(profilesPage);
