@@ -34,7 +34,12 @@ import java.util.concurrent.ExecutorService;
 public final class DashboardView extends BorderPane {
     private final PythonEngineClient engineClient;
     private final ScanHistoryRepository historyRepository;
+    private final ScanProfileRepository profileRepository;
     private final ExecutorService backgroundExecutor;
+    private Parent dashboardPage;
+    private Parent profilesPage;
+    private HBox dashboardNavigation;
+    private HBox profilesNavigation;
 
     private final Label engineStatus = new Label("Checking engine...");
     private final Label statusMessage = new Label("Ready. Scan only networks you own or are authorized to test.");
@@ -62,13 +67,17 @@ public final class DashboardView extends BorderPane {
     public DashboardView(
             PythonEngineClient engineClient,
             ScanHistoryRepository historyRepository,
+            ScanProfileRepository profileRepository,
             ExecutorService backgroundExecutor
     ) {
         this.engineClient = engineClient;
         this.historyRepository = historyRepository;
+        this.profileRepository = profileRepository;
         this.backgroundExecutor = backgroundExecutor;
         setLeft(buildSidebar());
-        setCenter(buildDashboardContent());
+        dashboardPage = buildDashboardContent();
+        profilesPage = new ScanProfilesView(profileRepository, this::applyProfile);
+        setCenter(dashboardPage);
         progressIndicator.setMaxSize(18, 18);
         progressIndicator.setVisible(false);
         refreshDashboard();
@@ -118,9 +127,13 @@ public final class DashboardView extends BorderPane {
 
         Label mainSection = new Label("WORKSPACE");
         mainSection.getStyleClass().add("nav-section");
+        dashboardNavigation = navigationItem("▦", "Dashboard", true, false);
+        profilesNavigation = navigationItem("◷", "Scan Profiles", false, false);
+        dashboardNavigation.setOnMouseClicked(event -> showDashboard());
+        profilesNavigation.setOnMouseClicked(event -> showProfiles());
         VBox nav = new VBox(7,
-                navigationItem("▦", "Dashboard", true, false),
-                navigationItem("◷", "Scan Profiles", false, true),
+                dashboardNavigation,
+                profilesNavigation,
                 navigationItem("▤", "Reports", false, true),
                 navigationItem("⇄", "Compare Scans", false, true)
         );
@@ -128,7 +141,7 @@ public final class DashboardView extends BorderPane {
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
         VBox footer = new VBox(6);
-        Label version = new Label("NETSCANNER  v0.5.0");
+        Label version = new Label("NETSCANNER  v0.6.0");
         version.getStyleClass().add("sidebar-version");
         Label license = new Label("Apache License 2.0");
         license.getStyleClass().add("sidebar-caption");
@@ -158,6 +171,34 @@ public final class DashboardView extends BorderPane {
             item.getChildren().addAll(spacer, badge);
         }
         return item;
+    }
+
+    private void showDashboard() {
+        dashboardNavigation.getStyleClass().add("nav-item-active");
+        profilesNavigation.getStyleClass().remove("nav-item-active");
+        setCenter(dashboardPage);
+    }
+
+    private void showProfiles() {
+        profilesNavigation.getStyleClass().add("nav-item-active");
+        dashboardNavigation.getStyleClass().remove("nav-item-active");
+        setCenter(profilesPage);
+    }
+
+    private void applyProfile(ScanProfile profile) {
+        if (profile.isHostDiscovery()) {
+            cidrField.setText(profile.target());
+            discoveryTimeout.getValueFactory().setValue(profile.timeoutMs());
+            discoveryWorkers.getValueFactory().setValue(profile.maxWorkers());
+        } else {
+            targetField.setText(profile.target());
+            portsField.setText(profile.ports());
+            scanTimeout.getValueFactory().setValue(profile.timeoutMs());
+            scanWorkers.getValueFactory().setValue(profile.maxWorkers());
+        }
+        showDashboard();
+        setStatus("Profile \"" + profile.name()
+                + "\" loaded. Review the settings and start the scan when ready.", true);
     }
 
     private Parent buildDashboardContent() {

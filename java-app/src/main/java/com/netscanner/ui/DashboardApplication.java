@@ -25,15 +25,18 @@ public final class DashboardApplication extends Application {
                     configuration.engineDirectory(),
                     configuration.timeout()
             );
-            ScanHistoryRepository historyRepository =
-                    new ScanHistoryRepository(AppDataDirectory.databasePath());
+            var databasePath = AppDataDirectory.databasePath();
+            ScanHistoryRepository historyRepository = new ScanHistoryRepository(databasePath);
+            ScanProfileRepository profileRepository = new ScanProfileRepository(databasePath);
             backgroundExecutor = Executors.newFixedThreadPool(2, runnable -> {
                 Thread thread = new Thread(runnable, "netscanner-background");
                 thread.setDaemon(true);
                 return thread;
             });
 
-            DashboardView dashboard = new DashboardView(engineClient, historyRepository, backgroundExecutor);
+            DashboardView dashboard = new DashboardView(
+                    engineClient, historyRepository, profileRepository, backgroundExecutor
+            );
             Scene scene = new Scene(dashboard, 1440, 960);
             var stylesheet = getClass().getResource("/styles/dashboard.css");
             if (stylesheet != null) {
