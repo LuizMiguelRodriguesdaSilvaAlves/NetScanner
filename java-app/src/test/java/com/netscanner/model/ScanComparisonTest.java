@@ -1,4 +1,4 @@
-package com.netscanner.ui;
+package com.netscanner.model;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Regression tests for scan comparison rules and change classification. */
 class ScanComparisonTest {
     private static final ObjectMapper MAPPER = new ObjectMapper();
 

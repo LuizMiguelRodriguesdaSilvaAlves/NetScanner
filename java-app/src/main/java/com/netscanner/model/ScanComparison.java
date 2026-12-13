@@ -1,4 +1,4 @@
-package com.netscanner.ui;
+package com.netscanner.model;
 
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -31,6 +31,7 @@ public record ScanComparison(
         changes = List.copyOf(changes);
     }
 
+    /** Compares two compatible reports and returns deterministic summary and change rows. */
     public static ScanComparison compare(ScanReport baseline, ScanReport current) {
         validateComparable(baseline, current);
         return baseline.entry().isHostDiscovery()
@@ -38,6 +39,7 @@ public record ScanComparison(
                 : comparePorts(baseline, current);
     }
 
+    /** Enforces chronological order, matching operation type, and an identical target. */
     private static void validateComparable(ScanReport baseline, ScanReport current) {
         if (baseline == null || current == null) {
             throw new IllegalArgumentException("Select two saved scans before comparing.");
@@ -53,6 +55,7 @@ public record ScanComparison(
         }
     }
 
+    /** Compares discovered hosts by IP, hostname, and discovery probe port set. */
     private static ScanComparison compareHosts(ScanReport baseline, ScanReport current) {
         Map<String, HostSnapshot> before = readHosts(baseline.details());
         Map<String, HostSnapshot> after = readHosts(current.details());
@@ -145,6 +148,7 @@ public record ScanComparison(
         return String.join("; ", hostDetails(host));
     }
 
+    /** Compares TCP states while keeping scan-scope changes distinct from port-state changes. */
     private static ScanComparison comparePorts(ScanReport baseline, ScanReport current) {
         Map<Integer, PortSnapshot> before = readPorts(baseline.details());
         Map<Integer, PortSnapshot> after = readPorts(current.details());
@@ -230,6 +234,7 @@ public record ScanComparison(
     private record PortSnapshot(String state, String serviceHint) {
     }
 
+    /** Counts comparable items and classifies the observed changes. */
     public record Summary(
             long baselineItems,
             long currentItems,
@@ -240,6 +245,7 @@ public record ScanComparison(
     ) {
     }
 
+    /** One human-readable difference between the baseline and comparison scans. */
     public record Change(String item, String type, String previous, String current) {
         public Change {
             if (item == null || type == null || previous == null || current == null) {
