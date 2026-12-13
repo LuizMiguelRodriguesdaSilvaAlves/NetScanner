@@ -109,3 +109,16 @@
 .dialog-pane .text-field { -fx-control-inner-background: #0b1524; }
 .dialog-pane .combo-box .list-cell { -fx-text-fill: #e2e8f0; }
 .dialog-pane .button { -fx-background-radius: 6; }
+
+
+/* Reports */
+.report-metrics { -fx-alignment: center-left; }
+.report-metric-card {
+    -fx-background-color: #0d1929;
+    -fx-background-radius: 8;
+    -fx-border-color: #26384f;
+    -fx-border-radius: 8;
+    -fx-padding: 11 12;
+    -fx-min-width: 90px;
+}
+.report-metric-value { -fx-text-fill: #f1f5f9; -fx-font-size: 20px; -fx-font-weight: 800; }
