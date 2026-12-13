@@ -9,6 +9,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/** Verifies JSON serialization and constructor validation for engine requests. */
 class EngineRequestTest {
     private final ObjectMapper mapper = new ObjectMapper();
 
