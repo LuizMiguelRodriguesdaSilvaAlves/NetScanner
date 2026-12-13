@@ -141,15 +141,37 @@
 }
 
 
-/* Compare Scans selectors: keep the selected scan identifiers readable. */
-.compare-scan-selector .list-cell {
-    -fx-text-fill: #ffffff;
-    -fx-opacity: 1;
-}
+/* Compare Scans selectors: keep selected values and popup options readable. */
+.compare-scan-selector .list-cell,
 .combo-box.field-control .list-cell {
     -fx-text-fill: #ffffff;
     -fx-opacity: 1;
 }
+
+/* ComboBox popup uses its own ListView skin; style its surface as well as its rows. */
+.combo-box-popup .list-view,
+.combo-box-popup .list-view .virtual-flow,
+.combo-box-popup .list-view .virtual-flow .clipped-container,
+.combo-box-popup .list-view .virtual-flow .sheet {
+    -fx-background-color: #0d1728;
+}
+.combo-box-popup .list-view {
+    -fx-control-inner-background: #0d1728;
+    -fx-border-color: #2b4059;
+    -fx-border-width: 1px;
+    -fx-padding: 4px;
+}
 .combo-box-popup .list-view .list-cell {
+    -fx-background-color: #0d1728;
     -fx-text-fill: #f8fafc;
+    -fx-padding: 8 10;
+}
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: #173448;
+    -fx-text-fill: #ffffff;
+}
+.combo-box-popup .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:selected:hover {
+    -fx-background-color: #0e7490;
+    -fx-text-fill: #ffffff;
 }
