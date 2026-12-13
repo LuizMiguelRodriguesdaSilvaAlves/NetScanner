@@ -1,4 +1,6 @@
-package com.netscanner.ui;
+package com.netscanner.persistence;
+
+import com.netscanner.model.ScanProfile;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -75,6 +77,7 @@ public final class ScanProfileRepository {
         }
     }
 
+    /** Returns all profiles in case-insensitive name order. */
     public List<ScanProfile> findAll() throws SQLException {
         String sql = """
                 SELECT id, name, scan_type, target, ports, timeout_ms, max_workers, created_at, updated_at
@@ -92,6 +95,7 @@ public final class ScanProfileRepository {
         return profiles;
     }
 
+    /** Validates and inserts a new reusable scan configuration. */
     public ScanProfile createProfile(
             String name,
             String scanType,
@@ -127,6 +131,7 @@ public final class ScanProfileRepository {
         }
     }
 
+    /** Updates one profile while preserving its identity and creation time. */
     public ScanProfile updateProfile(
             long id,
             String name,
@@ -160,6 +165,7 @@ public final class ScanProfileRepository {
         }
     }
 
+    /** Deletes the selected profile without changing scan history. */
     public void deleteProfile(long id) throws SQLException {
         if (id < 1) {
             throw new IllegalArgumentException("A valid profile ID is required.");

@@ -1,4 +1,8 @@
-package com.netscanner.ui;
+package com.netscanner.persistence;
+
+import com.netscanner.model.DashboardMetrics;
+import com.netscanner.model.ScanHistoryEntry;
+import com.netscanner.model.ScanReport;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -14,6 +18,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Regression tests for SQLite history persistence, full-result retrieval, and dashboard aggregates. */
 class ScanHistoryRepositoryTest {
     private static final ObjectMapper MAPPER = new ObjectMapper();
 

@@ -1,4 +1,8 @@
-package com.netscanner.ui;
+package com.netscanner.persistence;
+
+import com.netscanner.model.DashboardMetrics;
+import com.netscanner.model.ScanHistoryEntry;
+import com.netscanner.model.ScanReport;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -70,6 +74,7 @@ public final class ScanHistoryRepository {
         }
     }
 
+    /** Persists a successful scan summary and its complete JSON payload. */
     public void saveScan(String scanType, String target, JsonNode data) throws SQLException {
         if (!"HOST_DISCOVERY".equals(scanType) && !"TCP_PORT_SCAN".equals(scanType)) {
             throw new IllegalArgumentException("Unsupported scan type: " + scanType);
@@ -119,6 +124,7 @@ public final class ScanHistoryRepository {
         }
     }
 
+    /** Returns up to 100 recent scan summaries, newest first. */
     public List<ScanHistoryEntry> findRecent(int limit) throws SQLException {
         if (limit < 1 || limit > 100) {
             throw new IllegalArgumentException("limit must be between 1 and 100.");
@@ -152,6 +158,7 @@ public final class ScanHistoryRepository {
         return entries;
     }
 
+    /** Loads one scan summary together with the complete JSON details saved for it. */
     public Optional<ScanReport> findReport(long id) throws SQLException {
         if (id < 1) {
             throw new IllegalArgumentException("A valid scan history ID is required.");
@@ -192,6 +199,7 @@ public final class ScanHistoryRepository {
         }
     }
 
+    /** Aggregates dashboard counters from the latest relevant scans. */
     public DashboardMetrics loadDashboardMetrics() throws SQLException {
         try (Connection connection = openConnection()) {
             long totalScans = scalarLong(connection, "SELECT COUNT(*) FROM scan_history");

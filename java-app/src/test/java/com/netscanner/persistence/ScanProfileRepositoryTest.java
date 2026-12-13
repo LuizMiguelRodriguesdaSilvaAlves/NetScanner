@@ -1,4 +1,6 @@
-package com.netscanner.ui;
+package com.netscanner.persistence;
+
+import com.netscanner.model.ScanProfile;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -10,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Regression tests for scan-profile validation and SQLite CRUD behavior. */
 class ScanProfileRepositoryTest {
     @TempDir
     Path temporaryDirectory;
