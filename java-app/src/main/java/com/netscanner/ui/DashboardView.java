@@ -39,9 +39,11 @@ public final class DashboardView extends BorderPane {
     private Parent dashboardPage;
     private Parent profilesPage;
     private ReportsView reportsPage;
+    private CompareScansView compareScansPage;
     private HBox dashboardNavigation;
     private HBox profilesNavigation;
     private HBox reportsNavigation;
+    private HBox compareNavigation;
 
     private final Label engineStatus = new Label("Checking engine...");
     private final Label statusMessage = new Label("Ready. Scan only networks you own or are authorized to test.");
@@ -80,6 +82,7 @@ public final class DashboardView extends BorderPane {
         dashboardPage = buildDashboardContent();
         profilesPage = new ScanProfilesView(profileRepository, this::applyProfile);
         reportsPage = new ReportsView(historyRepository);
+        compareScansPage = new CompareScansView(historyRepository);
         setCenter(dashboardPage);
         progressIndicator.setMaxSize(18, 18);
         progressIndicator.setVisible(false);
@@ -133,20 +136,22 @@ public final class DashboardView extends BorderPane {
         dashboardNavigation = navigationItem("▦", "Dashboard", true, false);
         profilesNavigation = navigationItem("◷", "Scan Profiles", false, false);
         reportsNavigation = navigationItem("▤", "Reports", false, false);
+        compareNavigation = navigationItem("⇄", "Compare Scans", false, false);
         dashboardNavigation.setOnMouseClicked(event -> showDashboard());
         profilesNavigation.setOnMouseClicked(event -> showProfiles());
         reportsNavigation.setOnMouseClicked(event -> showReports());
+        compareNavigation.setOnMouseClicked(event -> showCompareScans());
         VBox nav = new VBox(7,
                 dashboardNavigation,
                 profilesNavigation,
                 reportsNavigation,
-                navigationItem("⇄", "Compare Scans", false, true)
+                compareNavigation
         );
 
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
         VBox footer = new VBox(6);
-        Label version = new Label("NETSCANNER  v0.7.0");
+        Label version = new Label("NETSCANNER  v0.8.0");
         version.getStyleClass().add("sidebar-version");
         Label license = new Label("Apache License 2.0");
         license.getStyleClass().add("sidebar-caption");
@@ -194,8 +199,14 @@ public final class DashboardView extends BorderPane {
         setCenter(reportsPage);
     }
 
+    private void showCompareScans() {
+        setActiveNavigation(compareNavigation);
+        compareScansPage.refreshComparisons();
+        setCenter(compareScansPage);
+    }
+
     private void setActiveNavigation(HBox activeItem) {
-        for (HBox item : List.of(dashboardNavigation, profilesNavigation, reportsNavigation)) {
+        for (HBox item : List.of(dashboardNavigation, profilesNavigation, reportsNavigation, compareNavigation)) {
             item.getStyleClass().remove("nav-item-active");
         }
         activeItem.getStyleClass().add("nav-item-active");
