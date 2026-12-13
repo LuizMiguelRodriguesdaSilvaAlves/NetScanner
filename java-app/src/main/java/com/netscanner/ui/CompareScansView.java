@@ -76,13 +76,13 @@ public final class CompareScansView extends BorderPane {
         Label selectionTitle = new Label("Select saved scans");
         selectionTitle.getStyleClass().add("section-title");
         Label selectionHint = new Label(
-                "The baseline is the earlier reference. The comparison scan must use the same operation and exact target.");
+                "Choose an earlier baseline and compare it with a newer scan from the same operation and exact target.");
         selectionHint.getStyleClass().add("muted-text");
         selectionHint.setWrapText(true);
 
         HBox selectors = new HBox(12);
         selectors.setAlignment(Pos.BOTTOM_LEFT);
-        VBox baselineControl = labeledControl("BASELINE (OLDER SCAN)", baselineBox);
+        VBox baselineControl = labeledControl("BASELINE SCAN", baselineBox);
         VBox currentControl = labeledControl("COMPARE WITH", currentBox);
         HBox.setHgrow(baselineControl, Priority.ALWAYS);
         HBox.setHgrow(currentControl, Priority.ALWAYS);
@@ -263,7 +263,7 @@ public final class CompareScansView extends BorderPane {
         List<ScanHistoryEntry> candidates = baseline == null
                 ? List.of()
                 : allEntries.stream()
-                    .filter(entry -> entry.id() != baseline.id())
+                    .filter(entry -> entry.id() > baseline.id())
                     .filter(entry -> entry.scanType().equals(baseline.scanType()))
                     .filter(entry -> entry.target().equals(baseline.target()))
                     .toList();
@@ -280,7 +280,7 @@ public final class CompareScansView extends BorderPane {
         updatingSelections = false;
         compareButton.setDisable(baseline == null || currentBox.getValue() == null);
         if (baseline != null && candidates.isEmpty()) {
-            showStatus("No second scan has the same operation and exact target as baseline #" + baseline.id() + ".", false);
+            showStatus("No newer scan has the same operation and exact target as baseline #" + baseline.id() + ".", false);
         }
     }
 
