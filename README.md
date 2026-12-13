@@ -4,7 +4,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-> **Versão 0.7.0 (em desenvolvimento):** adiciona a área Reports para consultar e exportar resultados das varreduras salvas no histórico local.
+> **Versão 0.8.0 (em desenvolvimento):** adiciona Compare Scans para identificar diferenças entre duas execuções salvas de mesmo tipo e alvo.
 
 ## Funcionalidades
 
@@ -15,7 +15,7 @@
 - **Scan History:** persistência local das execuções bem-sucedidas em SQLite, com tabela de recentes e indicadores no dashboard.
 - **Scan Profiles:** criação, listagem, edição e exclusão de perfis locais; aplicar um perfil preenche os campos da operação sem iniciar uma varredura.
 - **Reports:** consulta os detalhes das execuções salvas e permite exportar relatórios em HTML e CSV.
-- **W.I.P.:** Compare Scans continua em desenvolvimento.
+- **Compare Scans:** compara duas execuções salvas da mesma operação e do mesmo alvo, destacando hosts e portas adicionados, removidos ou alterados.
 - O protocolo JSON permanece na versão 1.0 e a interface utiliza o motor Python existente através da camada Java.
 
 ## Tecnologias
@@ -77,7 +77,7 @@ Linux/macOS:
 
 O dashboard permite executar Host Discovery e TCP Port Scan, visualizar os resultados e consultar as últimas execuções. O histórico é salvo localmente em SQLite: em `%LOCALAPPDATA%/NetScanner/netscanner.db` no Windows ou em `$XDG_DATA_HOME/netscanner/netscanner.db` (quando definido) / `~/.local/share/netscanner/netscanner.db` no Linux/macOS.
 
-O Dashboard, Scan Profiles e Reports utilizam o banco SQLite local do histórico. Os perfis ficam em uma tabela separada; Reports lê os resultados completos já armazenados em cada execução. Compare Scans permanece identificado como W.I.P.
+O Dashboard, Scan Profiles, Reports e Compare Scans utilizam o banco SQLite local do histórico. Os perfis ficam em uma tabela separada; Reports e Compare Scans reutilizam os resultados completos já armazenados em cada execução, sem migração do banco ou alteração do protocolo Python.
 
 A interface CLI anterior continua disponível. Sem argumentos, `mvn exec:java` executa `system.ping` e confirma a comunicação entre Java e Python.
 
@@ -185,8 +185,8 @@ Consulte `docs/PROTOCOL.md` para o contrato de comunicação.
 - [x] Dashboard JavaFX para Host Discovery, TCP Port Scan e resultados recentes.
 - [x] Histórico local de varreduras em SQLite.
 - [x] Scan Profiles para Host Discovery e TCP Port Scan, com persistência local e operações CRUD.
-- [ ] Reports: consulta, visualização detalhada e exportação HTML/CSV (em desenvolvimento na v0.7.0).
-- [ ] Compare Scans (W.I.P.).
+- [x] Reports: consulta, visualização detalhada e exportação HTML/CSV (concluído na v0.7.0).
+- [x] Compare Scans: comparação de resultados salvos de mesma operação e alvo (em desenvolvimento na v0.8.0).
 
 ## Licença
 
