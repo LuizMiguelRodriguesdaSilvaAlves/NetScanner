@@ -48,7 +48,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the component map, runtime 
 | Java tests | JUnit 5 |
 | Python tests | Pytest |
 
-The Java desktop application and the Python engine package are versioned independently. Their version values are maintained in \`java-app/pom.xml\` and \`python-engine/pyproject.toml\`, respectively.
+The Java desktop application and the Python engine package are versioned independently. Their version values are maintained in `java-app/pom.xml` and `python-engine/pyproject.toml`, respectively.
 
 ## Prerequisites
 
@@ -61,75 +61,75 @@ The Java desktop application and the Python engine package are versioned indepen
 
 ### Python engine — Linux/macOS
 
-\`\`\`bash
+```bash
 cd python-engine
 python3 -m pip install -e ".[dev]"
 PYTHONPATH=src python3 -m pytest
-\`\`\`
+```
 
 ### Python engine — Windows PowerShell
 
-\`\`\`powershell
+```powershell
 cd python-engine
 py -m pip install -e ".[dev]"
 $env:PYTHONPATH = "src"
 py -m pytest
-\`\`\`
+```
 
 ### Java application and integration tests
 
-Run these commands from the repository's \`java-app\` directory.
+Run these commands from the repository's `java-app` directory.
 
 Linux/macOS:
 
-\`\`\`bash
+```bash
 NETSCANNER_PYTHON=python3 NETSCANNER_PYTHON_ENGINE=../python-engine mvn clean verify
-\`\`\`
+```
 
 Windows PowerShell:
 
-\`\`\`powershell
+```powershell
 $env:NETSCANNER_PYTHON = "py"
 $env:NETSCANNER_PYTHON_ENGINE = "../python-engine"
 mvn clean verify
-\`\`\`
+```
 
 ### Launch the JavaFX dashboard
 
-From \`java-app\`:
+From `java-app`:
 
 Linux/macOS:
 
-\`\`\`bash
+```bash
 NETSCANNER_PYTHON=python3 NETSCANNER_PYTHON_ENGINE=../python-engine mvn javafx:run
-\`\`\`
+```
 
 Windows PowerShell:
 
-\`\`\`powershell
+```powershell
 $env:NETSCANNER_PYTHON = "py"
 $env:NETSCANNER_PYTHON_ENGINE = "../python-engine"
 mvn javafx:run
-\`\`\`
+```
 
 The application stores its database outside the repository:
-- Windows: \`%LOCALAPPDATA%/NetScanner/netscanner.db\`
-- Linux: \`$XDG_DATA_HOME/netscanner/netscanner.db\`, or \`~/.local/share/netscanner/netscanner.db\` when \`XDG_DATA_HOME\` is not set.
-- macOS: \`$XDG_DATA_HOME/netscanner/netscanner.db\`, or \`~/.local/share/netscanner/netscanner.db\` when \`XDG_DATA_HOME\` is not set.
+- Windows: `%LOCALAPPDATA%/NetScanner/netscanner.db`
+- Linux: `$XDG_DATA_HOME/netscanner/netscanner.db`, or `~/.local/share/netscanner/netscanner.db` when `XDG_DATA_HOME` is not set.
+- macOS: `$XDG_DATA_HOME/netscanner/netscanner.db`, or `~/.local/share/netscanner/netscanner.db` when `XDG_DATA_HOME` is not set.
 
 Scan history and scan profiles use separate SQLite tables in the same database. Reports and Compare Scans reuse the complete JSON results already stored in scan history; they do not require a separate database or a Python protocol change.
 
 ## Command-line operations
 
-The Java CLI remains available alongside the JavaFX dashboard. Run CLI commands from \`java-app\`.
+The Java CLI remains available alongside the JavaFX dashboard. Run CLI commands from `java-app`.
 
 ### Engine connectivity check
 
-\`\`\`bash
+```bash
 mvn exec:java
-\`\`\`
+```
 
-With no arguments, the CLI sends \`system.ping\` and confirms Java/Python communication.
+With no arguments, the CLI sends `system.ping` and confirms Java/Python communication.
 
 ### Host Discovery
 
@@ -137,15 +137,15 @@ Use a private IPv4 CIDR range that you own or are authorized to assess.
 
 Linux/macOS:
 
-\`\`\`bash
+```bash
 NETSCANNER_PYTHON=python3 mvn exec:java -Dexec.args="--discover 192.168.1.0/24"
-\`\`\`
+```
 
 Windows PowerShell:
 
-\`\`\`powershell
+```powershell
 mvn exec:java "-Dexec.args=--discover 192.168.1.0/24"
-\`\`\`
+```
 
 Host Discovery probes TCP ports 22, 53, 80, 443, 445, and 3389. It is not a full port scan.
 
@@ -155,28 +155,28 @@ A port scan accepts one private IPv4 address or loopback address, not a CIDR ran
 
 Linux/macOS:
 
-\`\`\`bash
+```bash
 NETSCANNER_PYTHON=python3 mvn exec:java -Dexec.args="--scan 192.168.1.10 --ports 22,80,443,8000-8100"
-\`\`\`
+```
 
 Windows PowerShell:
 
-\`\`\`powershell
+```powershell
 mvn exec:java "-Dexec.args=--scan 192.168.1.10 --ports 22,80,443,8000-8100"
-\`\`\`
+```
 
 Optional settings:
 
-\`\`\`text
+```text
 --timeout-ms 500
 --max-workers 64
-\`\`\`
+```
 
 Complete PowerShell example:
 
-\`\`\`powershell
+```powershell
 mvn exec:java "-Dexec.args=--scan 192.168.1.10 --ports 1-1024 --timeout-ms 500 --max-workers 64"
-\`\`\`
+```
 
 The port specification accepts comma-separated values and inclusive ranges. Duplicate ports are removed automatically. Each scan is limited to 1,024 unique ports in the range 1–65,535.
 
@@ -184,7 +184,7 @@ Each result includes the target, number of scanned ports, counts by state, the o
 
 Example result item:
 
-\`\`\`json
+```json
 {
   "port": 22,
   "state": "open",
@@ -192,46 +192,46 @@ Example result item:
   "service_hint": "SSH",
   "service_hint_method": "well_known_tcp_port"
 }
-\`\`\`
+```
 
 ## Engine parameters
 
-### \`network.host_discovery\`
+### `network.host_discovery`
 
 | Field | Default | Constraints | Description |
 |---|---:|---:|---|
-| \`cidr\` | — | Required | IPv4 network in CIDR notation. |
-| \`timeout_ms\` | 500 | 100–3,000 | Timeout for each TCP connection, in milliseconds. |
-| \`max_workers\` | 64 | 1–128 | Maximum number of hosts processed concurrently. |
+| `cidr` | — | Required | IPv4 network in CIDR notation. |
+| `timeout_ms` | 500 | 100–3,000 | Timeout for each TCP connection, in milliseconds. |
+| `max_workers` | 64 | 1–128 | Maximum number of hosts processed concurrently. |
 
-### \`network.port_scan\`
+### `network.port_scan`
 
 | Field | Default | Constraints | Description |
 |---|---:|---:|---|
-| \`target\` | — | Required | One private RFC 1918 or loopback IPv4 address. |
-| \`ports\` | — | Required | Comma-separated ports/ranges, up to 1,024 unique ports. |
-| \`timeout_ms\` | 500 | 100–3,000 | Timeout for each TCP connection, in milliseconds. |
-| \`max_workers\` | 64 | 1–128 | Maximum number of concurrent connections. |
+| `target` | — | Required | One private RFC 1918 or loopback IPv4 address. |
+| `ports` | — | Required | Comma-separated ports/ranges, up to 1,024 unique ports. |
+| `timeout_ms` | 500 | 100–3,000 | Timeout for each TCP connection, in milliseconds. |
+| `max_workers` | 64 | 1–128 | Maximum number of concurrent connections. |
 
 ### Java environment variables
 
 | Variable | Default | Description |
 |---|---|---|
-| \`NETSCANNER_PYTHON\` | \`python\` | Python executable launched by Java. |
-| \`NETSCANNER_PYTHON_ENGINE\` | Automatic discovery | Path to the Python engine directory. |
-| \`NETSCANNER_TIMEOUT_SECONDS\` | 30 | Global Python process timeout (1–300 seconds). Increase it for larger scans or slow connections. |
+| `NETSCANNER_PYTHON` | `python` | Python executable launched by Java. |
+| `NETSCANNER_PYTHON_ENGINE` | Automatic discovery | Path to the Python engine directory. |
+| `NETSCANNER_TIMEOUT_SECONDS` | 30 | Global Python process timeout (1–300 seconds). Increase it for larger scans or slow connections. |
 
 ## Security and limitations
 
 - Use NetScanner only on networks you own or are explicitly authorized to assess.
-- Host Discovery and TCP Port Scan accept only private RFC 1918 IPv4 ranges (\`10.0.0.0/8\`, \`172.16.0.0/12\`, and \`192.168.0.0/16\`) and loopback (\`127.0.0.0/8\`). Public IPv4 addresses and IPv6 are rejected.
+- Host Discovery and TCP Port Scan accept only private RFC 1918 IPv4 ranges (`10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`) and loopback (`127.0.0.0/8`). Public IPv4 addresses and IPv6 are rejected.
 - Host Discovery is limited to 1,024 usable host addresses per execution.
 - TCP Port Scan accepts one destination address and up to 1,024 unique TCP ports per execution.
 - The scanner uses TCP connect. It does not send application payloads and does not perform UDP scanning.
-- \`service_hint\` is a conventional mapping based on the TCP port number. It is not protocol fingerprinting, banner grabbing, or version detection.
-- \`open\` means the TCP connection was established; \`closed\` means the destination explicitly refused it; \`filtered\` represents a timeout or another inconclusive error without an explicit refusal. A \`filtered\` result does not prove that a firewall is present.
+- `service_hint` is a conventional mapping based on the TCP port number. It is not protocol fingerprinting, banner grabbing, or version detection.
+- `open` means the TCP connection was established; `closed` means the destination explicitly refused it; `filtered` represents a timeout or another inconclusive error without an explicit refusal. A `filtered` result does not prove that a firewall is present.
 - Network conditions, rate limits, and service behavior may affect results. A missing response does not prove that a host or service is powered off.
-- In Host Discovery, \`open_ports\` lists only the discovery probe set (22, 53, 80, 443, 445, and 3389).
+- In Host Discovery, `open_ports` lists only the discovery probe set (22, 53, 80, 443, 445, and 3389).
 - Discovered hostnames depend on the system's configured reverse DNS resolution and may be null.
 - Java starts the Python engine with separate process arguments. Standard output is reserved for JSON; diagnostics use standard error.
 
@@ -240,7 +240,7 @@ Example result item:
 All planned v0.x features are implemented. Version 0.8.0 contains the final planned feature before the first stable release. The repository is in pre-release review and hardening; no v1.0.0 tag or GitHub Release has been published.
 
 - [x] Java/Python project structure and JSON protocol 1.0.
-- [x] \`system.ping\` integration and structured error handling.
+- [x] `system.ping` integration and structured error handling.
 - [x] Bounded IPv4 Host Discovery for private networks and loopback.
 - [x] Bounded TCP connect port scanning for one private IPv4 host.
 - [x] Conventional service hints for known TCP ports.
