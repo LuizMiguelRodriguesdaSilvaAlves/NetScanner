@@ -11,6 +11,10 @@ public record ScanHistoryEntry(
         long openCount,
         long serviceHintCount
 ) {
+    public boolean isHostDiscovery() {
+        return "HOST_DISCOVERY".equals(scanType);
+    }
+
     public String typeLabel() {
         return "HOST_DISCOVERY".equals(scanType) ? "Host Discovery" : "TCP Port Scan";
     }
