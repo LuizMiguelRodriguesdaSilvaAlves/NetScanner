@@ -1,3 +1,5 @@
+"""Regression tests for protocol envelope validation and action routing."""
+
 from netscanner.protocol import PROTOCOL_VERSION, handle_request
 
 
