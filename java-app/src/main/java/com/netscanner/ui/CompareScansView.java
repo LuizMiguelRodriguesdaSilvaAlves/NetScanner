@@ -22,7 +22,6 @@ import javafx.util.StringConverter;
 
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Locale;
 
 /** Workspace for comparing two saved scans of the same operation and target. */
 public final class CompareScansView extends BorderPane {
