@@ -250,12 +250,14 @@ public final class ReportsView extends BorderPane {
                     || ("TCP Port Scan".equals(selectedType) && !entry.isHostDiscovery());
             return matchesQuery && matchesType;
         });
-        if (historyTable.getSelectionModel().getSelectedItem() == null
-                && !filteredEntries.isEmpty()) {
-            historyTable.getSelectionModel().selectFirst();
-        } else if (filteredEntries.isEmpty()) {
-            historyTable.getSelectionModel().clearSelection();
-            showEmptyDetails();
+        ScanHistoryEntry selected = historyTable.getSelectionModel().getSelectedItem();
+        if (selected == null || !filteredEntries.contains(selected)) {
+            if (!filteredEntries.isEmpty()) {
+                historyTable.getSelectionModel().selectFirst();
+            } else {
+                historyTable.getSelectionModel().clearSelection();
+                showEmptyDetails();
+            }
         }
     }
 
