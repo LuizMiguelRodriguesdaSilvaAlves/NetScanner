@@ -10,7 +10,7 @@ from .protocol import MAX_REQUEST_BYTES, handle_request, make_response
 
 
 def _read_request() -> Any:
-    """Read and decode one bounded JSON document from standard input." 
+    """Read and decode one bounded JSON document from standard input."""
     raw = sys.stdin.buffer.read(MAX_REQUEST_BYTES + 1)
     if len(raw) > MAX_REQUEST_BYTES:
         raise ValueError("Request exceeds the 1 MiB size limit.")

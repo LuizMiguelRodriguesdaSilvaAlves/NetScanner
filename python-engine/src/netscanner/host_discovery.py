@@ -47,14 +47,14 @@ class InvalidDiscoveryOptionsError(DiscoveryError):
 
 
 def _host_count(network: ipaddress.IPv4Network) -> int:
-    """Count usable addresses using IPv4 network conventions."
+    """Count usable addresses using IPv4 network conventions.""
     if network.prefixlen >= 31:
         return network.num_addresses
     return max(0, network.num_addresses - 2)
 
 
 def _validate_target(cidr: Any) -> ipaddress.IPv4Network:
-    """Parse a CIDR and enforce private/loopback scope and host-count limits."
+    """Parse a CIDR and enforce private/loopback scope and host-count limits.""
     if not isinstance(cidr, str) or not cidr.strip() or "/" not in cidr:
         raise InvalidTargetError("The target must be an IPv4 CIDR, for example 192.168.1.0/24.")
     try:
@@ -78,7 +78,7 @@ def _validate_target(cidr: Any) -> ipaddress.IPv4Network:
 
 
 def _validate_options(payload: dict[str, Any]) -> tuple[int, int]:
-    """Validate discovery timeout and worker settings before any probes start."
+    """Validate discovery timeout and worker settings before any probes start.""
     allowed_keys = {"cidr", "timeout_ms", "max_workers"}
     unknown_keys = set(payload) - allowed_keys
     if unknown_keys:
@@ -102,7 +102,7 @@ def _validate_options(payload: dict[str, Any]) -> tuple[int, int]:
 
 
 def _resolve_hostname(ip_address: str) -> str | None:
-    """Perform reverse DNS lookup without failing the overall discovery operation."
+    """Perform reverse DNS lookup without failing the overall discovery operation.""
     try:
         hostname, _, _ = socket.gethostbyaddr(ip_address)
         hostname = hostname.rstrip(".")
