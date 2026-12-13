@@ -52,7 +52,7 @@ class InvalidPortScanOptionsError(PortScanError):
 
 
 def _validate_target(value: Any) -> ipaddress.IPv4Address:
-    """Parse one IPv4 address and reject destinations outside the approved local scope.""
+    """Parse one IPv4 address and reject destinations outside the approved local scope."""
     if not isinstance(value, str) or not value.strip() or "/" in value:
         raise InvalidPortScanTargetError(
             "target must be one IPv4 address (not a CIDR range), for example 192.168.1.10."
@@ -74,7 +74,7 @@ def _validate_target(value: Any) -> ipaddress.IPv4Address:
 
 
 def _parse_ports(value: Any) -> tuple[int, ...]:
-    """Expand and normalize a comma-separated port list under the unique-port limit.""
+    """Expand and normalize a comma-separated port list under the unique-port limit."""
     if not isinstance(value, str) or not value.strip():
         raise InvalidPortSpecError(
             "ports must be a comma-separated list or range, for example 22,80,443,8000-8100."
@@ -115,7 +115,7 @@ def _parse_ports(value: Any) -> tuple[int, ...]:
 
 
 def _validate_options(payload: dict[str, Any]) -> tuple[int, int]:
-    """Validate timeout and concurrency options before launching socket workers.""
+    """Validate timeout and concurrency options before launching socket workers."""
     allowed_keys = {"target", "ports", "timeout_ms", "max_workers"}
     unknown_keys = set(payload) - allowed_keys
     if unknown_keys:
