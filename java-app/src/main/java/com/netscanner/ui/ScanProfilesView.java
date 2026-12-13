@@ -222,7 +222,16 @@ public final class ScanProfilesView extends javafx.scene.layout.BorderPane {
                 tuningControls,
                 validationMessage
         );
-        dialog.getDialogPane().setContent(form);
+        // Keep the dialog action bar visible even when an operation adds more fields.
+        // The form can scroll independently while Save profile and Cancel remain fixed.
+        ScrollPane formScroll = new ScrollPane(form);
+        formScroll.setFitToWidth(true);
+        formScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        formScroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        formScroll.setPrefViewportHeight(320);
+        formScroll.setMaxHeight(320);
+        formScroll.getStyleClass().add("dashboard-scroll");
+        dialog.getDialogPane().setContent(formScroll);
 
         ButtonType saveButtonType = new ButtonType("Save profile", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, ButtonType.CANCEL);
