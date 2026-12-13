@@ -16,6 +16,7 @@ import java.sql.Statement;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /** SQLite-backed storage for successful discovery and TCP port scan results. */
 public final class ScanHistoryRepository {
@@ -149,6 +150,46 @@ public final class ScanHistoryRepository {
             }
         }
         return entries;
+    }
+
+    public Optional<ScanReport> findReport(long id) throws SQLException {
+        if (id < 1) {
+            throw new IllegalArgumentException("A valid scan history ID is required.");
+        }
+        String sql = """
+                SELECT id, scan_type, target, scanned_at, scanned_count,
+                       active_count, open_count, service_hint_count, details_json
+                FROM scan_history
+                WHERE id = ?
+                """;
+        try (Connection connection = openConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, id);
+            try (ResultSet result = statement.executeQuery()) {
+                if (!result.next()) {
+                    return Optional.empty();
+                }
+                ScanHistoryEntry entry = new ScanHistoryEntry(
+                        result.getLong("id"),
+                        result.getString("scan_type"),
+                        result.getString("target"),
+                        result.getString("scanned_at"),
+                        result.getLong("scanned_count"),
+                        result.getLong("active_count"),
+                        result.getLong("open_count"),
+                        result.getLong("service_hint_count")
+                );
+                try {
+                    JsonNode details = MAPPER.readTree(result.getString("details_json"));
+                    if (details == null || !details.isObject()) {
+                        throw new SQLException("Saved scan details are not a valid JSON object.");
+                    }
+                    return Optional.of(new ScanReport(entry, details));
+                } catch (JsonProcessingException exception) {
+                    throw new SQLException("Could not read saved scan details.", exception);
+                }
+            }
+        }
     }
 
     public DashboardMetrics loadDashboardMetrics() throws SQLException {
