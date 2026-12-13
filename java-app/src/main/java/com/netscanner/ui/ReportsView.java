@@ -371,7 +371,7 @@ public final class ReportsView extends BorderPane {
         chooser.setTitle("Export scan report as HTML");
         chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("HTML report (*.html)", "*.html"));
         chooser.setInitialFileName(defaultFileName("html"));
-        Path destination = chooseDestination(chooser);
+        Path destination = chooseDestination(chooser, "html");
         if (destination == null) {
             return;
         }
@@ -392,7 +392,7 @@ public final class ReportsView extends BorderPane {
         chooser.setTitle("Export scan details as CSV");
         chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV file (*.csv)", "*.csv"));
         chooser.setInitialFileName(defaultFileName("csv"));
-        Path destination = chooseDestination(chooser);
+        Path destination = chooseDestination(chooser, "csv");
         if (destination == null) {
             return;
         }
@@ -405,13 +405,18 @@ public final class ReportsView extends BorderPane {
         }
     }
 
-    private Path chooseDestination(FileChooser chooser) {
+    private Path chooseDestination(FileChooser chooser, String extension) {
         Window window = getScene() == null ? null : getScene().getWindow();
         var file = chooser.showSaveDialog(window);
         if (file == null) {
             return null;
         }
-        return file.toPath();
+        Path destination = file.toPath();
+        String expectedSuffix = "." + extension.toLowerCase(Locale.ROOT);
+        if (!destination.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(expectedSuffix)) {
+            destination = destination.resolveSibling(destination.getFileName() + expectedSuffix);
+        }
+        return destination;
     }
 
     private String defaultFileName(String extension) {
@@ -426,31 +431,47 @@ public final class ReportsView extends BorderPane {
     private static String buildCsvReport(ScanReport report) {
         StringBuilder csv = new StringBuilder("\uFEFF");
         boolean discovery = report.entry().isHostDiscovery();
-        csvRow(csv, "scan_id", "scan_type", "target", "scanned_at",
-                discovery ? "host_ip" : "port",
-                discovery ? "hostname" : "state",
-                discovery ? "open_ports" : "service_hint",
-                "latency_ms");
         JsonNode data = report.details();
+        csvRow(csv, "row_type", "scan_id", "scan_type", "target", "scanned_at",
+                "scanned_count", "active_hosts", "open_ports_count", "service_hint_count", "duration_ms",
+                "host_ip", "hostname", "host_open_ports", "tcp_port", "port_state", "service_hint", "latency_ms");
+
+        // Keep a summary record even when a scan returned no detailed hosts or ports.
+        csvRow(csv, "SUMMARY",
+                Long.toString(report.entry().id()),
+                report.entry().scanType(),
+                report.entry().target(),
+                report.entry().scannedAt(),
+                Long.toString(report.entry().scannedCount()),
+                discovery ? Long.toString(report.entry().activeCount()) : "",
+                discovery ? "" : Long.toString(report.entry().openCount()),
+                Long.toString(report.entry().serviceHintCount()),
+                data.path("duration_ms").asText(""),
+                "", "", "", "", "", "", "");
+
         JsonNode rows = data.path(discovery ? "hosts" : "results");
         if (rows.isArray()) {
             for (JsonNode row : rows) {
                 if (discovery) {
-                    csvRow(csv,
+                    csvRow(csv, "DETAIL",
                             Long.toString(report.entry().id()),
                             report.entry().scanType(),
                             report.entry().target(),
                             report.entry().scannedAt(),
+                            "", "", "", "", "",
                             row.path("ip").asText(""),
                             row.path("hostname").asText(""),
                             formatPorts(row.path("open_ports")),
+                            "", "", "",
                             row.path("latency_ms").asText(""));
                 } else {
-                    csvRow(csv,
+                    csvRow(csv, "DETAIL",
                             Long.toString(report.entry().id()),
                             report.entry().scanType(),
                             report.entry().target(),
                             report.entry().scannedAt(),
+                            "", "", "", "", "",
+                            "", "", "",
                             row.path("port").asText(""),
                             row.path("state").asText(""),
                             row.path("service_hint").asText(""),
