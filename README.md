@@ -10,7 +10,7 @@ O **NetScanner** é uma ferramenta educacional de reconhecimento e análise de r
 
 A aplicação inclui Dashboard, Scan History, Scan Profiles, Reports e Compare Scans. Os resultados são armazenados localmente em SQLite. As sugestões de serviço são associações convencionais baseadas no número da porta e não confirmam qual aplicação está em execução.
 
-**Status:** todas as funcionalidades planejadas para a série 0.x foram implementadas na v0.8.0. O projeto está em revisão técnica e estabilização antes da v1.0.0. A primeira release estável ainda não foi publicada.
+**Status:** todas as funcionalidades planejadas para a série 0.x foram implementadas. A versão 1.0.0 está preparada como primeira versão estável, aguardando a integração na `main` e a publicação da release.
 
 ## English
 
@@ -237,7 +237,7 @@ Example result item:
 
 ## Project status
 
-All planned v0.x features are implemented. Version 0.8.0 contains the final planned feature before the first stable release. The repository is in pre-release review and hardening; no v1.0.0 tag or GitHub Release has been published.
+All planned v0.x features are implemented. Version 0.8.0 delivered the final planned feature set. Version 1.0.0 is prepared as the first stable release; publication will follow the merge and creation of the v1.0.0 tag. The v1.0.0 tag and GitHub Release have not been published yet.
 
 - [x] Java/Python project structure and JSON protocol 1.0.
 - [x] `system.ping` integration and structured error handling.
