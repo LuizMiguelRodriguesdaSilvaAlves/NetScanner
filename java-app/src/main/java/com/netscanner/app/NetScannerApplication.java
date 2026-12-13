@@ -9,6 +9,7 @@ import com.netscanner.model.EngineResponse;
 import java.util.HashMap;
 import java.util.Map;
 
+/** Command-line entry point for ping, host discovery, and TCP port scanning. */
 public final class NetScannerApplication {
     private static final int DEFAULT_TIMEOUT_MS = 500;
     private static final int DEFAULT_MAX_WORKERS = 64;
@@ -16,6 +17,7 @@ public final class NetScannerApplication {
     private NetScannerApplication() {
     }
 
+    /** Parses the operation, invokes the Python engine, and prints its result. */
     public static void main(String[] args) throws Exception {
         EngineResponse response;
         String operation;
@@ -89,6 +91,7 @@ public final class NetScannerApplication {
         }
     }
 
+    /** Creates the process bridge using environment-based engine configuration. */
     private static PythonEngineClient createClient() {
         EngineConfiguration configuration = EngineConfiguration.fromEnvironment();
         return new PythonEngineClient(
@@ -98,6 +101,7 @@ public final class NetScannerApplication {
         );
     }
 
+    /** Parses TCP scan options while rejecting missing, repeated, or unknown arguments. */
     private static ScanOptions parseScanOptions(String[] args) {
         if (args.length < 4 || !"--ports".equals(args[2])) {
             throw new IllegalArgumentException("--scan requires a target and --ports <list-or-range>.");
@@ -138,6 +142,7 @@ public final class NetScannerApplication {
         return new ScanOptions(target, ports, timeoutMs, maxWorkers);
     }
 
+    /** Converts a CLI option value to an integer and preserves the option name in errors. */
     private static int parseInteger(String option, String value) {
         try {
             return Integer.parseInt(value);
@@ -146,6 +151,7 @@ public final class NetScannerApplication {
         }
     }
 
+    /** Prints the supported CLI command forms to standard error. */
     private static void printUsage() {
         System.err.println("Usage:");
         System.err.println("  mvn exec:java");

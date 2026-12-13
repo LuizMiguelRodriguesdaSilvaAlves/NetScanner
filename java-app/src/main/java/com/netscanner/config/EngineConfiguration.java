@@ -6,7 +6,9 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Immutable Python executable, source directory, and process timeout configuration. */
 public record EngineConfiguration(String pythonExecutable, Path engineDirectory, Duration timeout) {
+    /** Reads engine settings from environment variables and resolves the engine directory. */
     public static EngineConfiguration fromEnvironment() {
         String python = valueOrDefault(System.getenv("NETSCANNER_PYTHON"), "python");
         String configuredDirectory = System.getenv("NETSCANNER_PYTHON_ENGINE");
@@ -17,6 +19,7 @@ public record EngineConfiguration(String pythonExecutable, Path engineDirectory,
         return new EngineConfiguration(python, engineDirectory, Duration.ofSeconds(timeoutSeconds));
     }
 
+    /** Searches the working directory and its parents for the Python package source tree. */
     private static Path findEngineDirectory() {
         Path current = Path.of("").toAbsolutePath().normalize();
         List<Path> candidates = new ArrayList<>();
@@ -34,6 +37,7 @@ public record EngineConfiguration(String pythonExecutable, Path engineDirectory,
         );
     }
 
+    /** Parses the global process timeout and enforces the supported 1–300 second range. */
     private static long parseTimeout(String value) {
         if (value == null || value.isBlank()) {
             return 30;
@@ -49,6 +53,7 @@ public record EngineConfiguration(String pythonExecutable, Path engineDirectory,
         }
     }
 
+    /** Returns a non-blank environment value or its configured fallback. */
     private static String valueOrDefault(String value, String fallback) {
         return value == null || value.isBlank() ? fallback : value;
     }
