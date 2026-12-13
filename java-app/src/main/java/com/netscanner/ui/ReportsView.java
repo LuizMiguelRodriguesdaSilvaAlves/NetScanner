@@ -20,7 +20,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.stage.Window;
+import javafx.stage.FileChooser;\nimport javafx.stage.Window;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -191,11 +191,6 @@ public final class ReportsView extends BorderPane {
         historyTable.getSelectionModel().selectedItemProperty().addListener(
                 (observable, previous, selected) -> loadSelectedReport(selected)
         );
-        historyTable.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2 && historyTable.getSelectionModel().getSelectedItem() != null) {
-                exportHtml();
-            }
-        });
     }
 
     private void configureDetailsTable() {
