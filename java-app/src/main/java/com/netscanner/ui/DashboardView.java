@@ -1,5 +1,11 @@
 package com.netscanner.ui;
 
+import com.netscanner.model.DashboardMetrics;
+import com.netscanner.model.ScanHistoryEntry;
+import com.netscanner.model.ScanProfile;
+import com.netscanner.persistence.ScanHistoryRepository;
+import com.netscanner.persistence.ScanProfileRepository;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.netscanner.engine.PythonEngineClient;
 import com.netscanner.model.EngineResponse;
@@ -89,6 +95,7 @@ public final class DashboardView extends BorderPane {
         refreshDashboard();
     }
 
+    /** Checks engine availability off the JavaFX thread and updates the status indicator. */
     public void checkEngine() {
         Task<EngineResponse> task = new Task<>() {
             @Override
@@ -113,6 +120,7 @@ public final class DashboardView extends BorderPane {
         backgroundExecutor.submit(task);
     }
 
+    // Navigation is kept separate from page content so each workspace remains independently maintainable.
     private Parent buildSidebar() {
         VBox sidebar = new VBox(18);
         sidebar.getStyleClass().add("sidebar");
@@ -228,6 +236,7 @@ public final class DashboardView extends BorderPane {
                 + "\" loaded. Review the settings and start the scan when ready.", true);
     }
 
+    // Dashboard layout and controls are composed here; scan execution is handled by dedicated methods below.
     private Parent buildDashboardContent() {
         VBox content = new VBox(22);
         content.getStyleClass().add("dashboard-content");
@@ -440,6 +449,7 @@ public final class DashboardView extends BorderPane {
         executeScan("TCP_PORT_SCAN", target, "network.port_scan", payload);
     }
 
+    /** Runs network I/O and persistence on a worker thread, then updates JavaFX controls on completion. */
     private void executeScan(String scanType, String target, String action, Map<String, Object> payload) {
         setBusy(true);
         setStatus("Running " + ("HOST_DISCOVERY".equals(scanType) ? "Host Discovery" : "TCP Port Scan") + "...", true);
@@ -478,6 +488,7 @@ public final class DashboardView extends BorderPane {
         backgroundExecutor.submit(task);
     }
 
+    /** Adapts engine JSON into presentation rows for the dashboard results table. */
     private void showScanResults(String scanType, String target, JsonNode data) {
         List<ScanResultRow> rows = new ArrayList<>();
         if ("HOST_DISCOVERY".equals(scanType)) {
@@ -528,6 +539,7 @@ public final class DashboardView extends BorderPane {
         return latency.isNumber() ? String.format("%.2f ms", latency.asDouble()) : "—";
     }
 
+    /** Reloads dashboard aggregates and recent scan summaries from local SQLite storage. */
     private void refreshDashboard() {
         try {
             DashboardMetrics metrics = historyRepository.loadDashboardMetrics();

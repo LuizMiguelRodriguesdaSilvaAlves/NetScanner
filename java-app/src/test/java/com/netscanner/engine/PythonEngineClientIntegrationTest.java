@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Verifies the Java process bridge against the real Python engine and local sockets. */
 class PythonEngineClientIntegrationTest {
     @Test
     void javaCanStartPythonEngineAndReceivePingResponse() {

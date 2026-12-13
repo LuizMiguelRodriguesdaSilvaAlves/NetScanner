@@ -43,10 +43,12 @@ public final class PythonEngineClient {
         this.objectMapper = new ObjectMapper();
     }
 
+    /** Sends system.ping to verify that the Python engine is available. */
     public EngineResponse ping() {
         return execute("system.ping", Map.of());
     }
 
+    /** Creates a request envelope and sends the named action to the Python process. */
     public EngineResponse execute(String action, Map<String, Object> payload) {
         EngineRequest request = new EngineRequest(
                 PROTOCOL_VERSION,
@@ -57,6 +59,7 @@ public final class PythonEngineClient {
         return execute(request);
     }
 
+    /** Serializes, executes, and validates one JSON request/response exchange. */
     public EngineResponse execute(EngineRequest request) {
         final String requestJson;
         try {
@@ -83,6 +86,7 @@ public final class PythonEngineClient {
             );
         }
 
+        // Drain both process streams concurrently so neither pipe can block the child process.
         CompletableFuture<byte[]> stdout = readAsync(process.getInputStream());
         CompletableFuture<byte[]> stderr = readAsync(process.getErrorStream());
 
@@ -96,6 +100,7 @@ public final class PythonEngineClient {
         }
 
         try {
+            // The process timeout is independent of each TCP socket's connection timeout.
             boolean finished = process.waitFor(timeout.toMillis(), TimeUnit.MILLISECONDS);
             if (!finished) {
                 process.destroy();
@@ -116,6 +121,7 @@ public final class PythonEngineClient {
                 throw new EngineCommunicationException("Python engine returned an empty response." + diagnosticSuffix(stderrText));
             }
 
+            // Validate the JSON envelope and request ID even after a successful process exit.
             EngineResponse response;
             try {
                 response = objectMapper.readValue(stdoutText, EngineResponse.class);
@@ -140,6 +146,7 @@ public final class PythonEngineClient {
         }
     }
 
+    /** Reads a process stream asynchronously to prevent stdout/stderr pipe deadlocks. */
     private static CompletableFuture<byte[]> readAsync(InputStream stream) {
         return CompletableFuture.supplyAsync(() -> {
             try (stream) {
@@ -150,6 +157,7 @@ public final class PythonEngineClient {
         });
     }
 
+    /** Appends Python diagnostics to an exception without changing protocol output. */
     private static String diagnosticSuffix(String stderr) {
         return stderr == null || stderr.isBlank() ? "" : " Details: " + stderr;
     }

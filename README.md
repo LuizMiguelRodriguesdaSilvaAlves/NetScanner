@@ -1,199 +1,260 @@
 # NetScanner
 
-**Network Reconnaissance & Analysis Tool** — ferramenta educacional para descoberta e diagnóstico de dispositivos em redes próprias ou com autorização explícita.
+**Network Reconnaissance & Analysis Tool**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-> **Versão 0.8.0 (em desenvolvimento):** adiciona Compare Scans para identificar diferenças entre duas execuções salvas de mesmo tipo e alvo.
+## Resumo (PT-BR)
 
-## Funcionalidades
+O **NetScanner** é uma ferramenta educacional de reconhecimento e análise de redes, desenvolvida em Java e Python. Ela permite descobrir hosts IPv4 em redes privadas autorizadas, realizar varreduras TCP em portas selecionadas, manter um histórico local e comparar resultados de execuções anteriores.
 
-- **Dashboard JavaFX:** tela principal para executar e acompanhar as operações disponíveis.
-- **Host Discovery:** descoberta limitada de hosts IPv4 em redes privadas autorizadas ou loopback.
-- **TCP Port Scan:** verificação TCP connect em um único IPv4 privado/autorizado, com portas configuráveis.
-- **Service Hints:** sugestões convencionais de serviço baseadas no número de portas TCP abertas conhecidas; não confirmam o protocolo real.
-- **Scan History:** persistência local das execuções bem-sucedidas em SQLite, com tabela de recentes e indicadores no dashboard.
-- **Scan Profiles:** criação, listagem, edição e exclusão de perfis locais; aplicar um perfil preenche os campos da operação sem iniciar uma varredura.
-- **Reports:** consulta os detalhes das execuções salvas e permite exportar relatórios em HTML e CSV.
-- **Compare Scans:** compara duas execuções salvas da mesma operação e do mesmo alvo, destacando hosts e portas adicionados, removidos ou alterados.
-- O protocolo JSON permanece na versão 1.0 e a interface utiliza o motor Python existente através da camada Java.
+A aplicação inclui Dashboard, Scan History, Scan Profiles, Reports e Compare Scans. Os resultados são armazenados localmente em SQLite. As sugestões de serviço são associações convencionais baseadas no número da porta e não confirmam qual aplicação está em execução.
 
-## Tecnologias
+**Status:** todas as funcionalidades planejadas para a série 0.x foram implementadas. A versão 1.0.0 está preparada como primeira versão estável, aguardando a integração na `main` e a publicação da release.
 
-| Componente | Tecnologia |
+## English
+
+NetScanner is an educational network reconnaissance and analysis tool built with Java and Python. It provides bounded IPv4 host discovery, TCP connect port scanning, local scan history, reusable scan profiles, report exports, and comparisons between saved scans.
+
+The application is designed for private networks and systems that the operator owns or is explicitly authorized to assess.
+
+## Features
+
+- **JavaFX Dashboard:** launch supported operations, view recent scans, and monitor summary metrics.
+- **Host Discovery:** identify responsive hosts within bounded private IPv4 CIDR ranges and loopback.
+- **TCP Port Scan:** perform TCP connect checks against one private IPv4 address and a user-selected set of ports.
+- **Service Hints:** show conventional service associations for known open TCP ports; these hints are not protocol detection.
+- **Scan History:** persist successful scan summaries and complete JSON results in local SQLite storage.
+- **Scan Profiles:** create, edit, delete, and reuse local scan configurations without automatically starting a scan.
+- **Reports:** inspect saved results and export self-contained HTML reports or CSV files.
+- **Compare Scans:** compare chronological scans with the same operation and exact target, identifying added, removed, changed, and unchanged results.
+- **Java/Python protocol:** communicate through a versioned JSON-over-stdin/stdout contract (protocol version 1.0).
+
+## Architecture
+
+The Java application is organized by responsibility: application entry points, configuration, engine communication, domain models, persistence, reporting, and JavaFX presentation. The Python package separates its process entry point, protocol routing, host discovery, TCP scanning, and service hints.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the component map, runtime data flow, and architectural review. The request/response contract is documented in [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+## Technology stack
+
+| Component | Technology |
 |---|---|
-| Aplicação/orquestração | Java 17 + JavaFX 21 |
-| Build Java | Maven |
-| JSON | Jackson |
-| Motor | Python 3.11+ (biblioteca padrão) |
-| Testes Java | JUnit 5 |
-| Testes Python | Pytest |
+| Desktop application | Java 17 and JavaFX 21 |
+| Java build | Maven |
+| Java/Python JSON handling | Jackson |
+| Local persistence | SQLite |
+| Network engine | Python 3.11+ standard library |
+| Java tests | JUnit 5 |
+| Python tests | Pytest |
 
-## Pré-requisitos
+The Java desktop application and the Python engine package are versioned independently. Their version values are maintained in `java-app/pom.xml` and `python-engine/pyproject.toml`, respectively.
 
-- JDK 17 ou superior (JavaFX 21).
-- Maven 3.9 ou superior.
-- Python 3.11 ou superior.
-- Pytest para testes locais do motor.
+## Prerequisites
 
-## Instalar e testar
+- JDK 17 or later.
+- Maven 3.9 or later.
+- Python 3.11 or later.
+- Pytest for local Python test execution.
 
-Motor Python — Linux/macOS:
+## Install and test
 
-    cd python-engine
-    python3 -m pip install -e ".[dev]"
-    PYTHONPATH=src python3 -m pytest
+### Python engine — Linux/macOS
 
-Motor Python — Windows PowerShell:
+```bash
+cd python-engine
+python3 -m pip install -e ".[dev]"
+PYTHONPATH=src python3 -m pytest
+```
 
-    cd python-engine
-    py -m pip install -e ".[dev]"
-    $env:PYTHONPATH = "src"
-    py -m pytest
+### Python engine — Windows PowerShell
 
-Aplicação Java integrada — execute na raiz do repositório:
+```powershell
+cd python-engine
+py -m pip install -e ".[dev]"
+$env:PYTHONPATH = "src"
+py -m pytest
+```
+
+### Java application and integration tests
+
+Run these commands from the repository's `java-app` directory.
 
 Linux/macOS:
 
-    cd java-app
-    NETSCANNER_PYTHON=python3 mvn clean verify
+```bash
+NETSCANNER_PYTHON=python3 NETSCANNER_PYTHON_ENGINE=../python-engine mvn clean verify
+```
 
 Windows PowerShell:
 
-    cd java-app
-    $env:NETSCANNER_PYTHON = "py"
-    $env:NETSCANNER_PYTHON_ENGINE = "../python-engine"
-    mvn clean verify
+```powershell
+$env:NETSCANNER_PYTHON = "py"
+$env:NETSCANNER_PYTHON_ENGINE = "../python-engine"
+mvn clean verify
+```
 
-Para abrir o dashboard JavaFX — Windows PowerShell (na pasta `java-app`):
+### Launch the JavaFX dashboard
 
-    $env:NETSCANNER_PYTHON = "py"
-    $env:NETSCANNER_PYTHON_ENGINE = "../python-engine"
-    mvn javafx:run
-
-Linux/macOS:
-
-    NETSCANNER_PYTHON=python3 NETSCANNER_PYTHON_ENGINE=../python-engine mvn javafx:run
-
-O dashboard permite executar Host Discovery e TCP Port Scan, visualizar os resultados e consultar as últimas execuções. O histórico é salvo localmente em SQLite: em `%LOCALAPPDATA%/NetScanner/netscanner.db` no Windows ou em `$XDG_DATA_HOME/netscanner/netscanner.db` (quando definido) / `~/.local/share/netscanner/netscanner.db` no Linux/macOS.
-
-O Dashboard, Scan Profiles, Reports e Compare Scans utilizam o banco SQLite local do histórico. Os perfis ficam em uma tabela separada; Reports e Compare Scans reutilizam os resultados completos já armazenados em cada execução, sem migração do banco ou alteração do protocolo Python.
-
-A interface CLI anterior continua disponível. Sem argumentos, `mvn exec:java` executa `system.ping` e confirma a comunicação entre Java e Python.
-
-## Executar Host Discovery
-
-Na pasta `java-app`, substitua o exemplo pelo CIDR da sua rede autorizada.
+From `java-app`:
 
 Linux/macOS:
 
-    NETSCANNER_PYTHON=python3 mvn exec:java -Dexec.args="--discover 192.168.1.0/24"
+```bash
+NETSCANNER_PYTHON=python3 NETSCANNER_PYTHON_ENGINE=../python-engine mvn javafx:run
+```
 
 Windows PowerShell:
 
-    mvn exec:java "-Dexec.args=--discover 192.168.1.0/24"
+```powershell
+$env:NETSCANNER_PYTHON = "py"
+$env:NETSCANNER_PYTHON_ENGINE = "../python-engine"
+mvn javafx:run
+```
 
-A descoberta consulta as portas TCP 22, 53, 80, 443, 445 e 3389. Ela não é uma varredura completa de portas.
+The application stores its database outside the repository:
+- Windows: `%LOCALAPPDATA%/NetScanner/netscanner.db`
+- Linux: `$XDG_DATA_HOME/netscanner/netscanner.db`, or `~/.local/share/netscanner/netscanner.db` when `XDG_DATA_HOME` is not set.
+- macOS: `$XDG_DATA_HOME/netscanner/netscanner.db`, or `~/.local/share/netscanner/netscanner.db` when `XDG_DATA_HOME` is not set.
 
-## Executar TCP Port Scan
+Scan history and scan profiles use separate SQLite tables in the same database. Reports and Compare Scans reuse the complete JSON results already stored in scan history; they do not require a separate database or a Python protocol change.
 
-A varredura de portas recebe **um único endereço IPv4 privado ou loopback**, não um CIDR. Informe explicitamente as portas ou intervalos desejados.
+## Command-line operations
+
+The Java CLI remains available alongside the JavaFX dashboard. Run CLI commands from `java-app`.
+
+### Engine connectivity check
+
+```bash
+mvn exec:java
+```
+
+With no arguments, the CLI sends `system.ping` and confirms Java/Python communication.
+
+### Host Discovery
+
+Use a private IPv4 CIDR range that you own or are authorized to assess.
 
 Linux/macOS:
 
-    NETSCANNER_PYTHON=python3 mvn exec:java -Dexec.args="--scan 192.168.1.10 --ports 22,80,443,8000-8100"
+```bash
+NETSCANNER_PYTHON=python3 mvn exec:java -Dexec.args="--discover 192.168.1.0/24"
+```
 
 Windows PowerShell:
 
-    mvn exec:java "-Dexec.args=--scan 192.168.1.10 --ports 22,80,443,8000-8100"
+```powershell
+mvn exec:java "-Dexec.args=--discover 192.168.1.0/24"
+```
 
-Opções adicionais:
+Host Discovery probes TCP ports 22, 53, 80, 443, 445, and 3389. It is not a full port scan.
 
-    --timeout-ms 500
-    --max-workers 64
+### TCP Port Scan
 
-Exemplo completo no PowerShell:
+A port scan accepts one private IPv4 address or loopback address, not a CIDR range. Specify the ports or inclusive ranges explicitly.
 
-    mvn exec:java "-Dexec.args=--scan 192.168.1.10 --ports 1-1024 --timeout-ms 500 --max-workers 64"
+Linux/macOS:
 
-A lista aceita portas separadas por vírgula e intervalos inclusivos. Portas repetidas são removidas automaticamente. Cada execução aceita no máximo 1.024 portas únicas, no intervalo de 1 a 65.535.
+```bash
+NETSCANNER_PYTHON=python3 mvn exec:java -Dexec.args="--scan 192.168.1.10 --ports 22,80,443,8000-8100"
+```
 
-O resultado JSON informa o alvo, a quantidade de portas consultadas, contagens por estado, lista de portas abertas, duração e horário da execução. Cada item em `results` inclui estado e latência; quando a porta aberta possui uma associação convencional conhecida, também inclui uma sugestão de serviço. Essa sugestão não confirma qual aplicação está realmente escutando.
+Windows PowerShell:
 
-Exemplo de item de resultado:
+```powershell
+mvn exec:java "-Dexec.args=--scan 192.168.1.10 --ports 22,80,443,8000-8100"
+```
 
-    {
-      "port": 22,
-      "state": "open",
-      "latency_ms": 2.1,
-      "service_hint": "SSH",
-      "service_hint_method": "well_known_tcp_port"
-    }
+Optional settings:
 
-## Parâmetros do motor
+```text
+--timeout-ms 500
+--max-workers 64
+```
 
-### network.host_discovery
+Complete PowerShell example:
 
-| Campo | Padrão | Limites | Descrição |
+```powershell
+mvn exec:java "-Dexec.args=--scan 192.168.1.10 --ports 1-1024 --timeout-ms 500 --max-workers 64"
+```
+
+The port specification accepts comma-separated values and inclusive ranges. Duplicate ports are removed automatically. Each scan is limited to 1,024 unique ports in the range 1–65,535.
+
+Each result includes the target, number of scanned ports, counts by state, the open-port list, duration, and scan timestamp. Individual result items include the state and latency. An open port may also include a conventional service hint when a mapping is available.
+
+Example result item:
+
+```json
+{
+  "port": 22,
+  "state": "open",
+  "latency_ms": 2.1,
+  "service_hint": "SSH",
+  "service_hint_method": "well_known_tcp_port"
+}
+```
+
+## Engine parameters
+
+### `network.host_discovery`
+
+| Field | Default | Constraints | Description |
 |---|---:|---:|---|
-| cidr | — | obrigatório | Rede IPv4 em notação CIDR. |
-| timeout_ms | 500 | 100–3.000 | Timeout de cada conexão TCP, em milissegundos. |
-| max_workers | 64 | 1–128 | Máximo de hosts processados em paralelo. |
+| `cidr` | — | Required | IPv4 network in CIDR notation. |
+| `timeout_ms` | 500 | 100–3,000 | Timeout for each TCP connection, in milliseconds. |
+| `max_workers` | 64 | 1–128 | Maximum number of hosts processed concurrently. |
 
-### network.port_scan
+### `network.port_scan`
 
-| Campo | Padrão | Limites | Descrição |
+| Field | Default | Constraints | Description |
 |---|---:|---:|---|
-| target | — | obrigatório | Um endereço IPv4 privado RFC 1918 ou loopback. |
-| ports | — | obrigatório | Lista/ranges separados por vírgula, até 1.024 portas únicas. |
-| timeout_ms | 500 | 100–3.000 | Timeout de cada conexão TCP, em milissegundos. |
-| max_workers | 64 | 1–128 | Máximo de conexões processadas em paralelo. |
+| `target` | — | Required | One private RFC 1918 or loopback IPv4 address. |
+| `ports` | — | Required | Comma-separated ports/ranges, up to 1,024 unique ports. |
+| `timeout_ms` | 500 | 100–3,000 | Timeout for each TCP connection, in milliseconds. |
+| `max_workers` | 64 | 1–128 | Maximum number of concurrent connections. |
 
-Configurações Java:
+### Java environment variables
 
-| Variável | Padrão | Descrição |
+| Variable | Default | Description |
 |---|---|---|
-| NETSCANNER_PYTHON | python | Executável Python chamado pelo Java. |
-| NETSCANNER_PYTHON_ENGINE | descoberta automática | Diretório do motor Python. |
-| NETSCANNER_TIMEOUT_SECONDS | 30 | Tempo máximo do processo Python (1 a 300 segundos). Ajuste para varreduras maiores ou conexões lentas. |
+| `NETSCANNER_PYTHON` | `python` | Python executable launched by Java. |
+| `NETSCANNER_PYTHON_ENGINE` | Automatic discovery | Path to the Python engine directory. |
+| `NETSCANNER_TIMEOUT_SECONDS` | 30 | Global Python process timeout (1–300 seconds). Increase it for larger scans or slow connections. |
 
-Consulte `docs/PROTOCOL.md` para o contrato de comunicação.
+## Security and limitations
 
-## Segurança e limitações
+- Use NetScanner only on networks you own or are explicitly authorized to assess.
+- Host Discovery and TCP Port Scan accept only private RFC 1918 IPv4 ranges (`10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`) and loopback (`127.0.0.0/8`). Public IPv4 addresses and IPv6 are rejected.
+- Host Discovery is limited to 1,024 usable host addresses per execution.
+- TCP Port Scan accepts one destination address and up to 1,024 unique TCP ports per execution.
+- The scanner uses TCP connect. It does not send application payloads and does not perform UDP scanning.
+- `service_hint` is a conventional mapping based on the TCP port number. It is not protocol fingerprinting, banner grabbing, or version detection.
+- `open` means the TCP connection was established; `closed` means the destination explicitly refused it; `filtered` represents a timeout or another inconclusive error without an explicit refusal. A `filtered` result does not prove that a firewall is present.
+- Network conditions, rate limits, and service behavior may affect results. A missing response does not prove that a host or service is powered off.
+- In Host Discovery, `open_ports` lists only the discovery probe set (22, 53, 80, 443, 445, and 3389).
+- Discovered hostnames depend on the system's configured reverse DNS resolution and may be null.
+- Java starts the Python engine with separate process arguments. Standard output is reserved for JSON; diagnostics use standard error.
 
-- Utilize a ferramenta somente em redes próprias ou com autorização explícita.
-- Tanto Host Discovery quanto Port Scan aceitam somente endereços IPv4 privados RFC 1918 (10/8, 172.16/12 e 192.168/16) e loopback (127/8). IPv6 e endereços públicos são rejeitados.
-- Host Discovery aceita até 1.024 endereços utilizáveis por execução.
-- Port Scan aceita somente um endereço de destino e até 1.024 portas TCP únicas por execução.
-- A varredura usa TCP connect: não envia payloads de aplicação e não é uma varredura UDP.
-- `service_hint` é uma associação convencional baseada no número da porta, fornecida somente para portas abertas conhecidas. Não é fingerprint de protocolo, banner grabbing nem identificação de versão.
-- `open` indica conexão TCP estabelecida; `closed` indica recusa explícita; `filtered` representa timeout ou erro sem recusa explícita e é inconclusivo. Um resultado `filtered` não prova que exista um firewall.
-- A varredura não garante detectar serviços que mudem de estado, limitem conexões ou bloqueiem sondagens.
-- Na descoberta de hosts, `open_ports` representa somente as portas do conjunto de sondagem (22, 53, 80, 443, 445 e 3389).
-- O hostname da descoberta depende da resolução reversa DNS configurada no sistema e pode ser nulo.
-- O Java inicia o motor com argumentos separados; stdout permanece reservado ao JSON e mensagens de diagnóstico usam stderr.
+## Project status
 
-## Roadmap
+All planned v0.x features are implemented. Version 0.8.0 delivered the final planned feature set. Version 1.0.0 is prepared as the first stable release; publication will follow the merge and creation of the v1.0.0 tag. The v1.0.0 tag and GitHub Release have not been published yet.
 
-- [x] Estrutura Java/Python e protocolo JSON 1.0.
-- [x] Integração com a ação system.ping.
-- [x] Tratamento inicial de erros e timeout.
-- [x] Testes e pipeline de CI.
-- [x] Descoberta limitada de hosts IPv4 em redes privadas autorizadas.
-- [x] Scanner de portas TCP dedicado para um host IPv4 privado/autorizado.
-- [x] Sugestões básicas de serviço por porta TCP conhecida.
-- [x] Dashboard JavaFX para Host Discovery, TCP Port Scan e resultados recentes.
-- [x] Histórico local de varreduras em SQLite.
-- [x] Scan Profiles para Host Discovery e TCP Port Scan, com persistência local e operações CRUD.
-- [x] Reports: consulta, visualização detalhada e exportação HTML/CSV (concluído na v0.7.0).
-- [x] Compare Scans: comparação de resultados salvos de mesma operação e alvo (em desenvolvimento na v0.8.0).
+- [x] Java/Python project structure and JSON protocol 1.0.
+- [x] `system.ping` integration and structured error handling.
+- [x] Bounded IPv4 Host Discovery for private networks and loopback.
+- [x] Bounded TCP connect port scanning for one private IPv4 host.
+- [x] Conventional service hints for known TCP ports.
+- [x] JavaFX Dashboard and recent scan history.
+- [x] Local SQLite scan history.
+- [x] Scan Profiles with local CRUD operations.
+- [x] Reports with detailed previews and HTML/CSV exports.
+- [x] Compare Scans for matching operations and targets.
+- [x] Java and Python automated test suites and GitHub Actions CI.
 
-## Licença
+## License
 
-Este projeto está licenciado sob a **Apache License 2.0**. Consulte o arquivo [LICENSE](LICENSE) para obter o texto completo da licença.
+NetScanner is licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) for the full license text.
 
 Copyright 2026 Luiz Miguel Rodrigues da Silva Alves.
 
-A licença permite uso, modificação e redistribuição, inclusive para fins comerciais, desde que suas condições sejam respeitadas. Avisos de copyright, atribuição e licença aplicáveis devem ser preservados. Distribuições de versões modificadas também devem indicar os arquivos que foram alterados, conforme a Apache License 2.0.
-
-Consulte também [NOTICE](NOTICE), caso esse arquivo seja incluído em uma distribuição.
+The license permits use, modification, and redistribution, including commercial use, subject to its terms. Applicable copyright, attribution, and license notices must be preserved. Modified distributions must clearly identify changed files as required by the Apache License 2.0.

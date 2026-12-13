@@ -1,3 +1,5 @@
+"""Regression tests for conventional TCP service hint mappings."""
+
 import pytest
 
 from netscanner.service_detection import get_service_hint

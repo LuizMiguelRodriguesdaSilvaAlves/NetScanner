@@ -1,5 +1,8 @@
 package com.netscanner.ui;
 
+import com.netscanner.model.ScanProfile;
+import com.netscanner.persistence.ScanProfileRepository;
+
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -154,6 +157,7 @@ public final class ScanProfilesView extends javafx.scene.layout.BorderPane {
         }
     }
 
+    /** Builds the create/edit dialog; persistence validation remains in the repository. */
     private void openEditor(ScanProfile existing) {
         boolean editing = existing != null;
         Dialog<ProfileDraft> dialog = new Dialog<>();
@@ -275,6 +279,7 @@ public final class ScanProfilesView extends javafx.scene.layout.BorderPane {
         result.ifPresent(draft -> saveDraft(existing, draft));
     }
 
+    /** Persists a dialog draft and refreshes the saved-profile table. */
     private void saveDraft(ScanProfile existing, ProfileDraft draft) {
         try {
             if (existing == null) {
@@ -302,6 +307,7 @@ public final class ScanProfilesView extends javafx.scene.layout.BorderPane {
         }
     }
 
+    /** Confirms deletion before removing only the selected saved profile. */
     private void deleteSelectedProfile() {
         ScanProfile selected = profilesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {

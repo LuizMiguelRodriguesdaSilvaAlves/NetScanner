@@ -5,12 +5,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Map;
 import java.util.Objects;
 
+/** Validated JSON request envelope sent from Java to the Python engine. */
 public record EngineRequest(
         @JsonProperty("protocol_version") String protocolVersion,
         @JsonProperty("request_id") String requestId,
         String action,
         Map<String, Object> payload
 ) {
+    // Validate at construction so malformed requests cannot cross the process boundary.
     public EngineRequest {
         if (protocolVersion == null || protocolVersion.isBlank()) {
             throw new IllegalArgumentException("protocolVersion must not be blank");

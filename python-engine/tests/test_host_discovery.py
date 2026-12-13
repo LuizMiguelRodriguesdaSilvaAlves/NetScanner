@@ -1,3 +1,5 @@
+"""Regression tests for host discovery validation, probing, and result ordering."""
+
 import socket
 
 import pytest

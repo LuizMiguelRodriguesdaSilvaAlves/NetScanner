@@ -1,5 +1,10 @@
 package com.netscanner.ui;
 
+import com.netscanner.model.ScanComparison;
+import com.netscanner.model.ScanHistoryEntry;
+import com.netscanner.model.ScanReport;
+import com.netscanner.persistence.ScanHistoryRepository;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -128,6 +133,7 @@ public final class CompareScansView extends BorderPane {
         return scrollPane;
     }
 
+    // Keep selector formatting and candidate filtering consistent for both comparison sides.
     private void configureSelectors() {
         StringConverter<ScanHistoryEntry> converter = new StringConverter<>() {
             @Override
@@ -218,6 +224,7 @@ public final class CompareScansView extends BorderPane {
         changesTable.getStyleClass().add("data-table");
     }
 
+    /** Reloads local history and restores only selections that remain compatible. */
     public void refreshComparisons() {
         try {
             Long previousBaselineId = baselineBox.getValue() == null ? null : baselineBox.getValue().id();
@@ -261,6 +268,7 @@ public final class CompareScansView extends BorderPane {
         return allEntries.stream().filter(entry -> entry.id() == id).findFirst().orElse(null);
     }
 
+    /** Limits the comparison selector to newer scans of the same operation and exact target. */
     private void updateCurrentCandidates(boolean preserveSelection) {
         ScanHistoryEntry baseline = baselineBox.getValue();
         ScanHistoryEntry previousCurrent = currentBox.getValue();
@@ -288,6 +296,7 @@ public final class CompareScansView extends BorderPane {
         }
     }
 
+    /** Loads the selected persisted details and delegates comparison to the domain model. */
     private void runComparison() {
         ScanHistoryEntry baselineEntry = baselineBox.getValue();
         ScanHistoryEntry currentEntry = currentBox.getValue();
@@ -316,6 +325,7 @@ public final class CompareScansView extends BorderPane {
         }
     }
 
+    /** Renders aggregate counts and difference rows without changing comparison data. */
     private void renderComparison(ScanComparison comparison) {
         ScanHistoryEntry baseline = comparison.baseline().entry();
         ScanHistoryEntry current = comparison.current().entry();

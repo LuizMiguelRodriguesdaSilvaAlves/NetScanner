@@ -1,3 +1,5 @@
+"""Regression tests for TCP target validation, port parsing, states, and hints."""
+
 import socket
 
 import pytest

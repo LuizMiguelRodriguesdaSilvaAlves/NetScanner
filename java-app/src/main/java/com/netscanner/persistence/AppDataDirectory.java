@@ -1,18 +1,19 @@
-package com.netscanner.ui;
+package com.netscanner.persistence;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Resolves a per-user data directory without writing database files into the repository. */
+/** Resolves the per-user application data directory used for local SQLite storage. */
 public final class AppDataDirectory {
     private AppDataDirectory() {
     }
 
+    /** Creates the platform-specific data directory and returns the database file path. */
     public static Path databasePath() throws IOException {
         String os = System.getProperty("os.name", "").toLowerCase();
         Path directory;
-        if (os.contains("win")) {
+        if (os.startsWith("windows")) {
             String localAppData = System.getenv("LOCALAPPDATA");
             directory = localAppData == null || localAppData.isBlank()
                     ? Path.of(System.getProperty("user.home"), "AppData", "Local", "NetScanner")
