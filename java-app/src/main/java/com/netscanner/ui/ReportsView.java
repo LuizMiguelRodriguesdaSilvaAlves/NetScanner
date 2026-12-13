@@ -21,7 +21,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.stage.FileChooser;\nimport javafx.stage.Window;
+import javafx.stage.Window;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
