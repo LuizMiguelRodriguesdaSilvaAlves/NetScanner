@@ -2,13 +2,15 @@ package com.netscanner.ui;
 
 import com.netscanner.config.EngineConfiguration;
 import com.netscanner.engine.PythonEngineClient;
+import com.netscanner.persistence.AppDataDirectory;
+import com.netscanner.persistence.ScanHistoryRepository;
+import com.netscanner.persistence.ScanProfileRepository;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
-import java.time.Duration;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -16,6 +18,7 @@ import java.util.concurrent.Executors;
 public final class DashboardApplication extends Application {
     private ExecutorService backgroundExecutor;
 
+    /** Builds services, repositories, the scene, and the initial dashboard state. */
     @Override
     public void start(Stage stage) {
         try {
@@ -61,6 +64,7 @@ public final class DashboardApplication extends Application {
         }
     }
 
+    /** Stops background work when JavaFX closes the application. */
     @Override
     public void stop() {
         if (backgroundExecutor != null) {
@@ -68,6 +72,7 @@ public final class DashboardApplication extends Application {
         }
     }
 
+    /** Launches the JavaFX application lifecycle. */
     public static void main(String[] args) {
         launch(args);
     }
