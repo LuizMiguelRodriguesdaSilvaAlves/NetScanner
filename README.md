@@ -4,7 +4,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-> **Versão 0.5.0 (em desenvolvimento):** introduz um dashboard JavaFX para as operações já implementadas, histórico local de varreduras em SQLite e indicadores das execuções recentes.
+> **Versão 0.6.0 (em desenvolvimento):** adiciona perfis de varredura reutilizáveis, salvos localmente em SQLite, para Host Discovery e TCP Port Scan.
 
 ## Funcionalidades
 
@@ -13,7 +13,8 @@
 - **TCP Port Scan:** verificação TCP connect em um único IPv4 privado/autorizado, com portas configuráveis.
 - **Service Hints:** sugestões convencionais de serviço baseadas no número de portas TCP abertas conhecidas; não confirmam o protocolo real.
 - **Scan History:** persistência local das execuções bem-sucedidas em SQLite, com tabela de recentes e indicadores no dashboard.
-- **W.I.P.:** Scan Profiles, Reports e Compare Scans aparecem na navegação como itens em desenvolvimento, sem telas ou ações funcionais.
+- **Scan Profiles:** criação, listagem, edição e exclusão de perfis locais; aplicar um perfil preenche os campos da operação sem iniciar uma varredura.
+- **W.I.P.:** Reports e Compare Scans continuam em desenvolvimento.
 - O protocolo JSON permanece na versão 1.0 e a interface utiliza o motor Python existente através da camada Java.
 
 ## Tecnologias
@@ -75,7 +76,7 @@ Linux/macOS:
 
 O dashboard permite executar Host Discovery e TCP Port Scan, visualizar os resultados e consultar as últimas execuções. O histórico é salvo localmente em SQLite: em `%LOCALAPPDATA%/NetScanner/netscanner.db` no Windows ou em `$XDG_DATA_HOME/netscanner/netscanner.db` (quando definido) / `~/.local/share/netscanner/netscanner.db` no Linux/macOS.
 
-A interface gráfica tem somente o dashboard como tela funcional. Scan Profiles, Reports e Compare Scans permanecem identificados como W.I.P.
+O dashboard e a tela Scan Profiles estão funcionais. Os perfis são armazenados no mesmo banco SQLite local do histórico, em uma tabela separada. Reports e Compare Scans permanecem identificados como W.I.P.
 
 A interface CLI anterior continua disponível. Sem argumentos, `mvn exec:java` executa `system.ping` e confirma a comunicação entre Java e Python.
 
@@ -182,7 +183,7 @@ Consulte `docs/PROTOCOL.md` para o contrato de comunicação.
 - [x] Sugestões básicas de serviço por porta TCP conhecida.
 - [x] Dashboard JavaFX para Host Discovery, TCP Port Scan e resultados recentes.
 - [x] Histórico local de varreduras em SQLite.
-- [ ] Scan Profiles (W.I.P.).
+- [x] Scan Profiles para Host Discovery e TCP Port Scan, com persistência local e operações CRUD.
 - [ ] Reports (W.I.P.).
 - [ ] Compare Scans (W.I.P.).
 
