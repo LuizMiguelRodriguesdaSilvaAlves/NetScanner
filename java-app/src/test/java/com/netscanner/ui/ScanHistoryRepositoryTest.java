@@ -9,6 +9,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -64,6 +65,21 @@ class ScanHistoryRepositoryTest {
         assertEquals(1, recent.size());
         assertEquals("TCP_PORT_SCAN", recent.get(0).scanType());
         assertTrue(recent.get(0).summaryLabel().contains("2 open"));
+
+        ScanReport report = repository.findReport(recent.get(0).id()).orElseThrow();
+        assertEquals("127.0.0.1", report.entry().target());
+        assertEquals(3, report.details().path("results").size());
+        assertEquals("SSH", report.details().path("results").get(0).path("service_hint").asText());
+    }
+
+    @Test
+    void returnsEmptyWhenReportDoesNotExist() throws Exception {
+        ScanHistoryRepository repository =
+                new ScanHistoryRepository(temporaryDirectory.resolve("history.db"));
+
+        Optional<ScanReport> report = repository.findReport(999);
+
+        assertTrue(report.isEmpty());
     }
 
     @Test
