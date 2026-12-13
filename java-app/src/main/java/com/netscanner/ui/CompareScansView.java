@@ -144,8 +144,8 @@ public final class CompareScansView extends BorderPane {
         currentBox.setConverter(converter);
         baselineBox.setMaxWidth(Double.MAX_VALUE);
         currentBox.setMaxWidth(Double.MAX_VALUE);
-        baselineBox.getStyleClass().add("field-control");
-        currentBox.getStyleClass().add("field-control");
+        baselineBox.getStyleClass().addAll("field-control", "compare-scan-selector");
+        currentBox.getStyleClass().addAll("field-control", "compare-scan-selector");
         baselineBox.setPromptText("Select an earlier scan");
         currentBox.setPromptText("Select a comparable scan");
         baselineBox.setCellFactory(list -> entryCell());
