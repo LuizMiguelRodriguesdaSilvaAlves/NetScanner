@@ -18,6 +18,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.util.StringConverter;
 
 import java.sql.SQLException;
@@ -86,6 +87,9 @@ public final class CompareScansView extends BorderPane {
         HBox.setHgrow(baselineControl, Priority.ALWAYS);
         HBox.setHgrow(currentControl, Priority.ALWAYS);
         compareButton.getStyleClass().add("primary-button");
+        compareButton.setMinWidth(155);
+        compareButton.setPrefWidth(165);
+        compareButton.setMaxWidth(165);
         compareButton.setDisable(true);
         compareButton.setOnAction(event -> runComparison());
         selectors.getChildren().addAll(baselineControl, currentControl, compareButton);
@@ -169,6 +173,7 @@ public final class CompareScansView extends BorderPane {
             protected void updateItem(ScanHistoryEntry entry, boolean empty) {
                 super.updateItem(entry, empty);
                 setText(empty || entry == null ? null : describeEntry(entry));
+                setTextFill(Color.WHITE);
             }
         };
     }
@@ -324,7 +329,8 @@ public final class CompareScansView extends BorderPane {
                 metricCard("COMPARISON ITEMS", Long.toString(summary.currentItems())),
                 metricCard("NEW / OPENED", Integer.toString(summary.added())),
                 metricCard("NO LONGER PRESENT / OPEN", Integer.toString(summary.removed())),
-                metricCard("OTHER CHANGES", Integer.toString(summary.changed()))
+                metricCard("OTHER CHANGES", Integer.toString(summary.changed())),
+                metricCard("UNCHANGED", Integer.toString(summary.unchanged()))
         );
         changeRows.setAll(comparison.changes());
         if (comparison.changes().isEmpty()) {
@@ -339,6 +345,8 @@ public final class CompareScansView extends BorderPane {
         card.getStyleClass().add("comparison-summary-card");
         Label caption = new Label(captionText);
         caption.getStyleClass().add("metric-heading");
+        caption.setWrapText(true);
+        caption.setMinHeight(24);
         Label value = new Label(valueText);
         value.getStyleClass().add("comparison-summary-value");
         card.getChildren().addAll(caption, value);
