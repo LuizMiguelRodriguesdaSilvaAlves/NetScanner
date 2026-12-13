@@ -6,15 +6,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-## Resumo (PT-BR)
-
-O **NetScanner** é uma ferramenta educacional de reconhecimento e análise de redes, desenvolvida em Java e Python. Ela permite descobrir hosts IPv4 em redes privadas autorizadas, realizar varreduras TCP em portas selecionadas, manter um histórico local e comparar resultados de execuções anteriores.
-
-A aplicação inclui Dashboard, Scan History, Scan Profiles, Reports e Compare Scans. Os resultados são armazenados localmente em SQLite. As sugestões de serviço são associações convencionais baseadas no número da porta e não confirmam qual aplicação está em execução.
-
-**Status:** all features planned for the 0.x series have been implemented. NetScanner 1.0.0 is the first stable release and has been merged into `main` and published on GitHub.
-
-## English
+## Overview
 
 NetScanner is an educational network reconnaissance and analysis tool built with Java and Python. It provides bounded IPv4 host discovery, TCP connect port scanning, local scan history, reusable scan profiles, report exports, and comparisons between saved scans.
 
