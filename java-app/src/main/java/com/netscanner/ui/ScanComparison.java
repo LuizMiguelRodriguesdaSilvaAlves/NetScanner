@@ -42,8 +42,8 @@ public record ScanComparison(
         if (baseline == null || current == null) {
             throw new IllegalArgumentException("Select two saved scans before comparing.");
         }
-        if (baseline.entry().id() == current.entry().id()) {
-            throw new IllegalArgumentException("Choose two different saved scans.");
+        if (baseline.entry().id() >= current.entry().id()) {
+            throw new IllegalArgumentException("The baseline scan must be older than the comparison scan.");
         }
         if (!baseline.entry().scanType().equals(current.entry().scanType())) {
             throw new IllegalArgumentException("Only scans that use the same operation can be compared.");
