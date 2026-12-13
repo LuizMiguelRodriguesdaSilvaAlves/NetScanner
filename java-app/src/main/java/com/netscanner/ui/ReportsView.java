@@ -10,11 +10,12 @@ import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.FileChooser;
+import javafx.stage.FileChooser;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -98,7 +99,7 @@ public final class ReportsView extends BorderPane {
 
         VBox listPanel = new VBox(12);
         listPanel.getStyleClass().add("panel");
-        listPanel.setMinWidth(350);
+        listPanel.setMinWidth(320);
         HBox listHeading = new HBox(10);
         listHeading.setAlignment(Pos.CENTER_LEFT);
         Label listTitle = new Label("Saved scans");
@@ -120,15 +121,16 @@ public final class ReportsView extends BorderPane {
         statusMessage.getStyleClass().add("status-message");
         content.getChildren().addAll(heading, toolbar, panels, statusMessage);
 
-        BorderPane wrapper = new BorderPane();
-        wrapper.setCenter(content);
-        return wrapper;
+        ScrollPane scrollPane = new ScrollPane(content);
+        scrollPane.setFitToWidth(true);
+        scrollPane.getStyleClass().add("dashboard-scroll");
+        return scrollPane;
     }
 
     private VBox buildReportPanel() {
         VBox panel = new VBox(14);
         panel.getStyleClass().add("panel");
-        panel.setMinWidth(420);
+        panel.setMinWidth(400);
 
         HBox titleRow = new HBox(12);
         titleRow.setAlignment(Pos.CENTER_LEFT);
