@@ -122,3 +122,20 @@
     -fx-min-width: 90px;
 }
 .report-metric-value { -fx-text-fill: #f1f5f9; -fx-font-size: 20px; -fx-font-weight: 800; }
+
+
+/* Compare Scans */
+.comparison-summary { -fx-alignment: center-left; }
+.comparison-summary-card {
+    -fx-background-color: #0d1929;
+    -fx-background-radius: 8;
+    -fx-border-color: #26384f;
+    -fx-border-radius: 8;
+    -fx-padding: 11 12;
+    -fx-min-width: 108px;
+}
+.comparison-summary-value {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 21px;
+    -fx-font-weight: 800;
+}
