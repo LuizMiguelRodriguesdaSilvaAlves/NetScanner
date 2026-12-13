@@ -38,8 +38,10 @@ public final class DashboardView extends BorderPane {
     private final ExecutorService backgroundExecutor;
     private Parent dashboardPage;
     private Parent profilesPage;
+    private ReportsView reportsPage;
     private HBox dashboardNavigation;
     private HBox profilesNavigation;
+    private HBox reportsNavigation;
 
     private final Label engineStatus = new Label("Checking engine...");
     private final Label statusMessage = new Label("Ready. Scan only networks you own or are authorized to test.");
@@ -77,6 +79,7 @@ public final class DashboardView extends BorderPane {
         setLeft(buildSidebar());
         dashboardPage = buildDashboardContent();
         profilesPage = new ScanProfilesView(profileRepository, this::applyProfile);
+        reportsPage = new ReportsView(historyRepository);
         setCenter(dashboardPage);
         progressIndicator.setMaxSize(18, 18);
         progressIndicator.setVisible(false);
@@ -129,19 +132,21 @@ public final class DashboardView extends BorderPane {
         mainSection.getStyleClass().add("nav-section");
         dashboardNavigation = navigationItem("▦", "Dashboard", true, false);
         profilesNavigation = navigationItem("◷", "Scan Profiles", false, false);
+        reportsNavigation = navigationItem("▤", "Reports", false, false);
         dashboardNavigation.setOnMouseClicked(event -> showDashboard());
         profilesNavigation.setOnMouseClicked(event -> showProfiles());
+        reportsNavigation.setOnMouseClicked(event -> showReports());
         VBox nav = new VBox(7,
                 dashboardNavigation,
                 profilesNavigation,
-                navigationItem("▤", "Reports", false, true),
+                reportsNavigation,
                 navigationItem("⇄", "Compare Scans", false, true)
         );
 
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
         VBox footer = new VBox(6);
-        Label version = new Label("NETSCANNER  v0.6.0");
+        Label version = new Label("NETSCANNER  v0.7.0");
         version.getStyleClass().add("sidebar-version");
         Label license = new Label("Apache License 2.0");
         license.getStyleClass().add("sidebar-caption");
@@ -174,17 +179,26 @@ public final class DashboardView extends BorderPane {
     }
 
     private void showDashboard() {
-        dashboardNavigation.getStyleClass().remove("nav-item-active");
-        dashboardNavigation.getStyleClass().add("nav-item-active");
-        profilesNavigation.getStyleClass().remove("nav-item-active");
+        setActiveNavigation(dashboardNavigation);
         setCenter(dashboardPage);
     }
 
     private void showProfiles() {
-        profilesNavigation.getStyleClass().remove("nav-item-active");
-        profilesNavigation.getStyleClass().add("nav-item-active");
-        dashboardNavigation.getStyleClass().remove("nav-item-active");
+        setActiveNavigation(profilesNavigation);
         setCenter(profilesPage);
+    }
+
+    private void showReports() {
+        setActiveNavigation(reportsNavigation);
+        reportsPage.refreshReports();
+        setCenter(reportsPage);
+    }
+
+    private void setActiveNavigation(HBox activeItem) {
+        for (HBox item : List.of(dashboardNavigation, profilesNavigation, reportsNavigation)) {
+            item.getStyleClass().remove("nav-item-active");
+        }
+        activeItem.getStyleClass().add("nav-item-active");
     }
 
     private void applyProfile(ScanProfile profile) {
