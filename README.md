@@ -1,5 +1,7 @@
 # NetScanner
 
+**Português (Brasil):** [Leia a documentação completa em português](README.pt-BR.md)
+
 **Network Reconnaissance & Analysis Tool**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -10,7 +12,7 @@ O **NetScanner** é uma ferramenta educacional de reconhecimento e análise de r
 
 A aplicação inclui Dashboard, Scan History, Scan Profiles, Reports e Compare Scans. Os resultados são armazenados localmente em SQLite. As sugestões de serviço são associações convencionais baseadas no número da porta e não confirmam qual aplicação está em execução.
 
-**Status:** todas as funcionalidades planejadas para a série 0.x foram implementadas. A versão 1.0.0 está preparada como primeira versão estável, aguardando a integração na `main` e a publicação da release.
+**Status:** all features planned for the 0.x series have been implemented. NetScanner 1.0.0 is the first stable release and has been merged into `main` and published on GitHub.
 
 ## English
 
@@ -237,7 +239,7 @@ Example result item:
 
 ## Project status
 
-All planned v0.x features are implemented. Version 0.8.0 delivered the final planned feature set. Version 1.0.0 is prepared as the first stable release; publication will follow the merge and creation of the v1.0.0 tag. The v1.0.0 tag and GitHub Release have not been published yet.
+All planned v0.x features are implemented. Version 0.8.0 delivered the final planned feature set. Version 1.0.0 is the first stable release, merged into `main` and published on GitHub. The `v1.0.0` tag and GitHub Release are available.
 
 - [x] Java/Python project structure and JSON protocol 1.0.
 - [x] `system.ping` integration and structured error handling.
